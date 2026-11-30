@@ -1,2 +1,2 @@
-https://github.com/Quanta-Byte/literature-knowledge-graph
+https://github.com/Quanta-Byte/scientific-knowledge-structure
 SKILL.md
