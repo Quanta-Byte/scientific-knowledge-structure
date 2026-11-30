@@ -1,0 +1,68 @@
+{
+  "not_merged": [
+    {
+      "a": "S1_corpus",
+      "b": "S2_data",
+      "reason": "S1 的语料是自建中文康复医学语料（收集 10,000 篇，人工标注 2,500 篇），S2 的数据是爬取的英文旅游文章（92 篇、183,507 个词元）。两者只是都被称作 dataset/corpus，不是同一数据集，样本与统计量不能拼接。"
+    },
+    {
+      "a": "S1_task",
+      "b": "S2_task",
+      "reason": "同名前缀下是两个任务设定：S1 是中文康复医学 NER（六类实体，含长实体与嵌套实体），S2 是英文旅游目的地 NER（三类目的地）。二者只通过通用概念 named entity recognition 相连。"
+    },
+    {
+      "a": "S1_bertspan",
+      "b": "S2_model",
+      "reason": "两个模型实例虽然都基于 BERT，但解码方式、训练数据、语言都不同，两篇之间没有同一数据集上的对比实验，不能合并也不能判定谁更好。"
+    },
+    {
+      "a": "S1_res",
+      "b": "S2_res",
+      "reason": "两个 F1 结果来自不同数据集与不同评测协议（S1：自建语料、5 折交叉验证、数值仅在图中；S2：80:20 划分的测试集、平均 F1 0.80）。不得把二者合成“BERT 类方法更优”之类的跨篇结论，也不比较高低。"
+    },
+    {
+      "a": {
+        "name": "dataset",
+        "source_id": "S1"
+      },
+      "b": {
+        "name": "dataset",
+        "source_id": "S2"
+      },
+      "reason": "通用词 dataset 在两篇正文都出现，但不指同一物理数据集；相同通用术语不等于同一对象，故不建跨篇 dataset 节点。"
+    },
+    {
+      "a": "S2_task",
+      "b": {
+        "name": "tourism named entity recognition",
+        "source_id": "S2"
+      },
+      "reason": "S2 p11 的 “tourism named entity recognition” 指 Vijayakrishna & Sobha (2008) 在泰米尔数据集上的被引工作（F1 80.44%），与 S2 本文的英文旅游 NER 同名但不是同一对象，未并入 S2_task。"
+    },
+    {
+      "a": "S1_bbc",
+      "b": {
+        "name": "BERT-BiLSTM-CRF",
+        "source_id": "S1"
+      },
+      "reason": "S1 p13 的 BERT-BiLSTM-CRF 是转述 Zhang et al. (2019) 的模型，S1 p42/p44 的 BERT-BiLSTM-CRF 是本文训练的基线；同名但不是同一模型实例，只把本文基线建成节点。"
+    },
+    {
+      "a": "S2_cited",
+      "b": "S1_crf",
+      "reason": "S2 转述的被引结果（75.25% in F1-score）是某一次实验的数值，BiLSTM-CRF 是架构概念；一个是 result 实例、一个是 method 概念，类型不同，不合并，各自保留。"
+    }
+  ],
+  "not_reported": [
+    "S1：BERT-Span 及两个基线的绝对 F1 / 精确率 / 召回率数值只在 Figure 3、Table 2、Table 3 中给出，正文段落没有数值；材料不含图像与表格数据，图谱未记录也未推断这些数值。",
+    "S1：正文未报告各实体类别的具体 F1 数值（Table 3），只给出定性描述；图谱未补全。",
+    "S2：Table 5 中各样本城市的用户兴趣分未在正文逐项给出，正文只给出平均兴趣度高于 4（1–5 分制）。",
+    "两篇均未报告随机种子或重复实验次数，图谱不评价结果的统计稳定性。"
+  ],
+  "conflicts": [],
+  "uncertainties": [
+    "评测协议不同：S1 用 5 折交叉验证，S2 用 80:20 划分且超参数在测试集上调优（S2 p20）。两篇的 F1 数值不具备可比性，跨篇只能比较“用了什么方法”，不能比较“效果谁更好”。",
+    "两篇材料内未发现互相矛盾的陈述；S1 关于 CRF 难以处理长实体和嵌套实体的说法与 S2 报告的 BERT 优于 BiLSTM-CRF 方向一致，但分属不同数据，不构成跨篇验证。",
+    "合并的四个概念节点（named entity recognition、BERT、BiLSTM-CRF、F1）依据的是定义与出处一致，不代表两篇在相同条件下使用它们。"
+  ]
+}

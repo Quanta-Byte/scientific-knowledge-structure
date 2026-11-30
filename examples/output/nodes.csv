@@ -1,0 +1,39 @@
+id,type,scope,name,aliases,source_ids,paragraph_refs,attribution,merged_from,description
+P_S1,paper,instance,A BERT-Span model for Chinese named entity recognition in rehabilitation medicine,10.7717/peerj-cs.1535 | PMC10495977,PMC10495977,S1:manifest,author,,
+R_S1_1,researcher,instance,Jinhong Zhong,,PMC10495977,S1:manifest,author,,
+R_S1_2,researcher,instance,Zhanxiang Xuan,,PMC10495977,S1:manifest,author,,
+R_S1_3,researcher,instance,Kang Wang,,PMC10495977,S1:manifest,author,,
+R_S1_4,researcher,instance,Zhou Cheng,,PMC10495977,S1:manifest,author,,
+P_S2,paper,instance,BERT-based tourism named entity recognition: making use of social media for travel recommendations,10.7717/peerj-cs.1731 | PMC10773720,PMC10773720,S2:manifest,author,,
+R_S2_1,researcher,instance,Dhomas Hatta Fudholi,,PMC10773720,S2:manifest,author,,
+R_S2_2,researcher,instance,Annisa Zahra,,PMC10773720,S2:manifest,author,,
+R_S2_3,researcher,instance,Septia Rani,,PMC10773720,S2:manifest,author,,
+R_S2_4,researcher,instance,Sheila Nurul Huda,,PMC10773720,S2:manifest,author,,
+R_S2_5,researcher,instance,Irving Vitra Paputungan,,PMC10773720,S2:manifest,author,,
+R_S2_6,researcher,instance,Zainudin Zukhri,,PMC10773720,S2:manifest,author,,
+R_S2_7,researcher,instance,Kaize Shi,,PMC10773720,S2:manifest,author,,
+S1_ner,task,concept,named entity recognition,NER,PMC10495977 | PMC10773720,S1:p06 | S1:p13 | S2:p08,author,S2_ner,从自由文本中识别并分类预定义实体的通用任务。两篇论文都以它为研究对象，但语言、领域和数据集不同；合并的只是任务概念。；S2 对 NER 的定义：给文本中的词或短语分配标签或语义类别。与 S1 指向同一通用任务，合并为同一概念节点。
+S1_task,task,instance,rehabilitation named entity recognition,Chinese rehabilitation medicine named entity recognition,PMC10495977,S1:p42 | S1:p53,author,,S1 研究的具体任务：在中文康复医学文本上做命名实体识别（六类实体，含长实体与嵌套实体）。它是 S1 特有的任务设定，不等于 S2 的英文旅游 NER。
+S1_bert,method,concept,BERT,bidirectional encoder representation from transformers | bidirectional encoder representations from transformers,PMC10495977 | PMC10773720,S1:p13 | S1:p43 | S2:p18,author,S2_bert,"预训练语言模型（Devlin et al., 2018）。S1 把它当作特征抽取器，与 softmax / BiLSTM-CRF / Span 解码器组合成基线和本文模型。；S2 所用的预训练语言模型，同样引自 Devlin et al. (2018)。与 S1 合并为同一方法概念；两篇各自加载的权重（S2 用 BERT-base-cased）不是同一模型实例。"
+S1_span,method,concept,Span,,PMC10495977,S1:p07 | S1:p24,author,,用起止位置双序列标注来抽取实体的解码方式；S1 认为它比 CRF 序列标注更适合长实体和嵌套实体。
+S1_crf,method,concept,BiLSTM-CRF,,PMC10495977 | PMC10773720,S1:p37 | S1:p44 | S2:p10 | S2:p33,author,S2_crf,"双向 LSTM 加条件随机场的序列标注架构。S1 用它作基线，S2 把它作为作者先前工作的模型；两篇指的是同一类架构，不是同一个训练好的模型。；S2 中作为对比对象的架构：作者先前工作（Zahra, Hidayatullah & Rani, 2022）用它开发 NER 模型。与 S1 的 BiLSTM-CRF 是同类架构，合并为概念。"
+S1_f1,metric,concept,F1,F1 value | F1-score,PMC10495977 | PMC10773720,S1:p03 | S1:p44 | S2:p21,author,S2_f1,精确率与召回率的调和平均，两篇都用它作为 NER 的评价指标。指标定义相同，但两篇的 F1 数值是在不同数据集上得到的，不能互相比较。；S2 的评价指标，定义为精确率与召回率的调和平均。与 S1 的 F1 合并为同一指标概念。
+S1_bertspan,method,instance,BERT-Span,BERT-Span model,PMC10495977,S1:p02 | S1:p24,author,,S1 提出的模型：BERT 编码 + Span 双序列标注解码，用于中文康复医学 NER。它是 S1 特有的模型实例，和 S2 的 BERT-based 模型不是同一个模型。
+S1_softmax,method,instance,BERT-softmax,,PMC10495977,S1:p44,author,,S1 的基线模型之一：BERT 编码 + softmax 解码。
+S1_bbc,method,instance,BERT-BiLSTM-CRF,,PMC10495977,S1:p37 | S1:p44,author,,S1 的基线模型之一：BERT 编码 + BiLSTM-CRF 解码，在自建康复语料上训练得到；不同于 S1 p13 中转述的 Zhang et al. (2019) 的同名模型。
+S1_corpus,dataset,instance,rehabilitation corpus,self-built rehabilitation corpus,PMC10495977,S1:p20 | S1:p42,author,,"S1 自建的中文康复医学语料：收集 10,000 篇，其中 2,500 篇人工标注；数据来自康复指南、学位论文与书籍。不是公开数据集，也不同于 S2 的英文旅游文章数据。"
+S1_res,result,instance,our model achieved the highest F1 value,,PMC10495977,S1:p03,author,,在自建康复语料、5 折交叉验证下，BERT-Span 的 F1 高于 BERT-softmax 与 BERT-BiLSTM-CRF。绝对数值只在 Figure 3 中，正文段落未给出，故这里不记录数值。
+S1_res2,result,instance,highest increase of 1.8%,,PMC10495977,S1:p46,author,,"把 7,500 篇模型标注数据加入训练集后，BERT-Span 的 F1 提升 1.8%，高于 BERT-softmax 的 1.7% 和 BERT-BiLSTM-CRF 的 1.37%。"
+S1_conc,conclusion,instance,BERT-Span model is more suitable for named entity recognition studies in rehabilitation medicine,,PMC10495977,S1:p52,author,,S1 的核心结论：在康复医学 NER 上，BERT-Span 比两个基线更合适；依据是同语料对比实验和扩充训练集实验。
+S1_limit,conclusion,instance,effectiveness on Chinese NERs from other rehabilitation datasets needs further validation,,PMC10495977,S1:p53,author,,S1 自己声明的局限：只在自建语料上验证，对其他康复数据集和其他语言领域的效果未知。
+S1_conc2,conclusion,instance,The amount of data is still an important factor limiting the performance of the model,,PMC10495977,S1:p46,author,,S1 基于扩充训练集实验得出的结论：三个模型的 F1 都随训练数据量增加而提升。
+S2_task,task,instance,tourism named entity recognition,,PMC10773720,S2:p02 | S2:p36,author,,S2 的具体任务：从英文旅游文章与帖子中识别三类旅游目的地实体（heritage、natural、purposefully built）。S2 p11 提到的同名任务是 Vijayakrishna & Sobha (2008) 的泰米尔语工作，不是同一对象。
+S2_model,method,instance,BERT-based tourism named entity recognition model,BERT-based NER | BERT-based NER model | tourism named entity recognition (NER) model,PMC10773720,S2:p02 | S2:p33 | S2:p36,author,,S2 训练的模型实例：BERT-base-cased（线性 token 分类层），经超参数调优选出。与 S1 的 BERT-Span 是不同模型，不能合并，也没有在同一数据集上的对比。
+S2_cased,method,instance,BERT-base-cased,,PMC10773720,S2:p20 | S2:p24,author,,S2 最终采用的预训练权重配置。
+S2_uncased,method,instance,BERT-base-uncased,,PMC10773720,S2:p20,author,,S2 做对照的另一种预训练权重配置。
+S2_data,dataset,instance,various tourism-related community articles and posts,,PMC10773720,S2:p02 | S2:p14,author,,"S2 自建数据：爬取的英文旅游文章（92 篇、183,507 个词元、8,500 句），按 80:20 划分训练/测试集。不是 S1 的康复语料。"
+S2_res,result,instance,average F1-score of 0.80,,PMC10773720,S2:p03 | S2:p24,author,,S2 模型在测试集上的平均 F1。该数值只属于 S2 的数据与设置，不与 S1 的结果合成结论。
+S2_res_lr,result,instance,F1-score is degraded to 0.61 and 0.29,,PMC10773720,S2:p24,author,,S2 的超参数对照结果：学习率改为 0.0001 / 0.000001 时平均 F1 降到 0.61 / 0.29。
+S2_cited,result,instance,BiLSTM-CRF-based model (75.25% in F1-score),,PMC10773720,S2:p33,cited,,"S2 转述其先前工作（Zahra, Hidayatullah & Rani, 2022）的 BiLSTM-CRF 模型结果。该数值不是本论文重新实验得到，标注为 cited。"
+S2_rec,method,instance,travel location recommendation system,recommendation engine,PMC10773720,S2:p13 | S2:p36,author,,把 S2 的 NER 模型封装成的 Web 应用：按查询中目的地出现的热度给出推荐。
+S2_conc,conclusion,instance,Travelers can get rapid recommendations using this approach based on the popularity of destinations visited in the query context,,PMC10773720,S2:p30 | S2:p36,author,,S2 的结论：基于 NER 的推荐能按目的地热度给出快速推荐；用户调查的平均兴趣度高于 4（1–5 分制，40 人）。

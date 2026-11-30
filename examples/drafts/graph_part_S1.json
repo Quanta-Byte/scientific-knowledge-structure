@@ -1,0 +1,542 @@
+{
+  "source_id": "S1",
+  "nodes": [
+    {
+      "id": "S1_ner",
+      "type": "task",
+      "scope": "concept",
+      "name": "named entity recognition",
+      "aliases": [
+        "NER"
+      ],
+      "description": "从自由文本中识别并分类预定义实体的通用任务。两篇论文都以它为研究对象，但语言、领域和数据集不同；合并的只是任务概念。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p06",
+          "quote": "named entity recognition (NER) plays a vital role in automatically extracting predefined entities from extensive and intricate texts"
+        },
+        {
+          "paragraph_id": "p13",
+          "quote": "numerous tasks in NER require a large amount of annotated data"
+        }
+      ]
+    },
+    {
+      "id": "S1_task",
+      "type": "task",
+      "scope": "instance",
+      "name": "rehabilitation named entity recognition",
+      "aliases": [
+        "Chinese rehabilitation medicine named entity recognition"
+      ],
+      "description": "S1 研究的具体任务：在中文康复医学文本上做命名实体识别（六类实体，含长实体与嵌套实体）。它是 S1 特有的任务设定，不等于 S2 的英文旅游 NER。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "the BERT-Span compared to the BERT-softmax, BERT-BiLSTM-CRF models on a self-built rehabilitation corpus for the rehabilitation named entity recognition task"
+        },
+        {
+          "paragraph_id": "p53",
+          "quote": "we have only validated the performance of the Chinese rehabilitation medicine named entity recognition task on a self-built corpus"
+        }
+      ]
+    },
+    {
+      "id": "S1_bert",
+      "type": "method",
+      "scope": "concept",
+      "name": "BERT",
+      "aliases": [
+        "bidirectional encoder representation from transformers"
+      ],
+      "description": "预训练语言模型（Devlin et al., 2018）。S1 把它当作特征抽取器，与 softmax / BiLSTM-CRF / Span 解码器组合成基线和本文模型。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p13",
+          "quote": "BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)"
+        },
+        {
+          "paragraph_id": "p43",
+          "quote": "BERT-softmax, bidirectional encoder representation from transformers-softmax"
+        }
+      ]
+    },
+    {
+      "id": "S1_span",
+      "type": "method",
+      "scope": "concept",
+      "name": "Span",
+      "description": "用起止位置双序列标注来抽取实体的解码方式；S1 认为它比 CRF 序列标注更适合长实体和嵌套实体。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p07",
+          "quote": "Span can handle long medical entities and nested entities very well"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "The Span model uses double sequence tagging in the decoding process"
+        }
+      ]
+    },
+    {
+      "id": "S1_crf",
+      "type": "method",
+      "scope": "concept",
+      "name": "BiLSTM-CRF",
+      "description": "双向 LSTM 加条件随机场的序列标注架构。S1 用它作基线，S2 把它作为作者先前工作的模型；两篇指的是同一类架构，不是同一个训练好的模型。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "On this basis, BiLSTM-CRF is advantageous for entity recognition compared to softmax"
+        },
+        {
+          "paragraph_id": "p37",
+          "quote": "BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named entity recognition"
+        }
+      ]
+    },
+    {
+      "id": "S1_f1",
+      "type": "metric",
+      "scope": "concept",
+      "name": "F1",
+      "aliases": [
+        "F1-score",
+        "F1 value"
+      ],
+      "description": "精确率与召回率的调和平均，两篇都用它作为 NER 的评价指标。指标定义相同，但两篇的 F1 数值是在不同数据集上得到的，不能互相比较。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "our model achieved the highest F1 value for the named entity recognition task in the rehabilitation medicine corpus"
+        },
+        {
+          "paragraph_id": "p44",
+          "quote": "BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics"
+        }
+      ]
+    },
+    {
+      "id": "S1_bertspan",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-Span",
+      "aliases": [
+        "BERT-Span model"
+      ],
+      "description": "S1 提出的模型：BERT 编码 + Span 双序列标注解码，用于中文康复医学 NER。它是 S1 特有的模型实例，和 S2 的 BERT-based 模型不是同一个模型。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recognition task"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "The Span model uses double sequence tagging in the decoding process"
+        }
+      ]
+    },
+    {
+      "id": "S1_softmax",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-softmax",
+      "description": "S1 的基线模型之一：BERT 编码 + softmax 解码。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics"
+        }
+      ]
+    },
+    {
+      "id": "S1_bbc",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-BiLSTM-CRF",
+      "description": "S1 的基线模型之一：BERT 编码 + BiLSTM-CRF 解码，在自建康复语料上训练得到；不同于 S1 p13 中转述的 Zhang et al. (2019) 的同名模型。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics"
+        },
+        {
+          "paragraph_id": "p37",
+          "quote": "BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named entity recognition"
+        }
+      ]
+    },
+    {
+      "id": "S1_corpus",
+      "type": "dataset",
+      "scope": "instance",
+      "name": "rehabilitation corpus",
+      "aliases": [
+        "self-built rehabilitation corpus"
+      ],
+      "description": "S1 自建的中文康复医学语料：收集 10,000 篇，其中 2,500 篇人工标注；数据来自康复指南、学位论文与书籍。不是公开数据集，也不同于 S2 的英文旅游文章数据。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "on a self-built rehabilitation corpus for the rehabilitation named entity recognition task"
+        },
+        {
+          "paragraph_id": "p20",
+          "quote": "To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and marks 2,500 of them manually"
+        }
+      ]
+    },
+    {
+      "id": "S1_res",
+      "type": "result",
+      "scope": "instance",
+      "name": "our model achieved the highest F1 value",
+      "description": "在自建康复语料、5 折交叉验证下，BERT-Span 的 F1 高于 BERT-softmax 与 BERT-BiLSTM-CRF。绝对数值只在 Figure 3 中，正文段落未给出，故这里不记录数值。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "Compared to existing baseline models, our model achieved the highest F1 value for the named entity recognition task in the rehabilitation medicine corpus"
+        }
+      ]
+    },
+    {
+      "id": "S1_res2",
+      "type": "result",
+      "scope": "instance",
+      "name": "highest increase of 1.8%",
+      "description": "把 7,500 篇模型标注数据加入训练集后，BERT-Span 的 F1 提升 1.8%，高于 BERT-softmax 的 1.7% 和 BERT-BiLSTM-CRF 的 1.37%。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p46",
+          "quote": "In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT-Span has the highest increase of 1.8%"
+        }
+      ]
+    },
+    {
+      "id": "S1_conc",
+      "type": "conclusion",
+      "scope": "instance",
+      "name": "BERT-Span model is more suitable for named entity recognition studies in rehabilitation medicine",
+      "description": "S1 的核心结论：在康复医学 NER 上，BERT-Span 比两个基线更合适；依据是同语料对比实验和扩充训练集实验。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p52",
+          "quote": "The experimental results demonstrate that the BERT-Span model is more suitable for named entity recognition studies in rehabilitation medicine compared with the BERT-Softmax and BERT-BiLSTM-CRF baseline models"
+        }
+      ]
+    },
+    {
+      "id": "S1_limit",
+      "type": "conclusion",
+      "scope": "instance",
+      "name": "effectiveness on Chinese NERs from other rehabilitation datasets needs further validation",
+      "description": "S1 自己声明的局限：只在自建语料上验证，对其他康复数据集和其他语言领域的效果未知。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p53",
+          "quote": "its effectiveness on Chinese NERs from other rehabilitation datasets needs further validation"
+        }
+      ]
+    },
+    {
+      "id": "S1_conc2",
+      "type": "conclusion",
+      "scope": "instance",
+      "name": "The amount of data is still an important factor limiting the performance of the model",
+      "description": "S1 基于扩充训练集实验得出的结论：三个模型的 F1 都随训练数据量增加而提升。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p46",
+          "quote": "The amount of data is still an important factor limiting the performance of the model"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "S1_e_task_of",
+      "from": "S1_task",
+      "to": "S1_ner",
+      "relation": "instance_of",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "on a self-built rehabilitation corpus for the rehabilitation named entity recognition task"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_addr",
+      "from": "S1_bertspan",
+      "to": "S1_task",
+      "relation": "addresses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recognition task"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_use_bert",
+      "from": "S1_bertspan",
+      "to": "S1_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "with the auxiliary of the pre-trained language model BERT, these models generally have better results for the recognition of named entities in rehabilitation medicine"
+        },
+        {
+          "paragraph_id": "p07",
+          "quote": "we combine the features of BERT and span to construct the BERT-Span model for the named entity recognition task in the rehabilitation domain"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_use_span",
+      "from": "S1_bertspan",
+      "to": "S1_span",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p52",
+          "quote": "we proposed the Bert-Span model, using span tokens instead of traditional CRF sequence tokens"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_soft_bert",
+      "from": "S1_softmax",
+      "to": "S1_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "with the auxiliary of the pre-trained language model BERT, these models generally have better results for the recognition of named entities in rehabilitation medicine"
+        },
+        {
+          "paragraph_id": "p43",
+          "quote": "BERT-softmax, bidirectional encoder representation from transformers-softmax"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_bbc_bert",
+      "from": "S1_bbc",
+      "to": "S1_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "with the auxiliary of the pre-trained language model BERT, these models generally have better results for the recognition of named entities in rehabilitation medicine"
+        },
+        {
+          "paragraph_id": "p43",
+          "quote": "BERT-BiLSTM-CRF, bidirectional encoder representation from transformers-bi-directional long short-term memory-conditional random fields"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_bbc_crf",
+      "from": "S1_bbc",
+      "to": "S1_crf",
+      "relation": "instance_of",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_eval_span",
+      "from": "S1_bertspan",
+      "to": "S1_corpus",
+      "relation": "evaluated_on",
+      "attribution": "author",
+      "conditions": "self-built rehabilitation corpus, 5-fold cross-validation",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "the BERT-Span compared to the BERT-softmax, BERT-BiLSTM-CRF models on a self-built rehabilitation corpus for the rehabilitation named entity recognition task"
+        },
+        {
+          "paragraph_id": "p42",
+          "quote": "a 5-fold cross-validation is employed"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_eval_soft",
+      "from": "S1_softmax",
+      "to": "S1_corpus",
+      "relation": "evaluated_on",
+      "attribution": "author",
+      "conditions": "self-built rehabilitation corpus, 5-fold cross-validation",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "the BERT-Span compared to the BERT-softmax, BERT-BiLSTM-CRF models on a self-built rehabilitation corpus"
+        },
+        {
+          "paragraph_id": "p42",
+          "quote": "a 5-fold cross-validation is employed"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_eval_bbc",
+      "from": "S1_bbc",
+      "to": "S1_corpus",
+      "relation": "evaluated_on",
+      "attribution": "author",
+      "conditions": "self-built rehabilitation corpus, 5-fold cross-validation",
+      "evidence": [
+        {
+          "paragraph_id": "p42",
+          "quote": "the BERT-Span compared to the BERT-softmax, BERT-BiLSTM-CRF models on a self-built rehabilitation corpus"
+        },
+        {
+          "paragraph_id": "p42",
+          "quote": "a 5-fold cross-validation is employed"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_out_soft",
+      "from": "S1_bertspan",
+      "to": "S1_softmax",
+      "relation": "outperforms",
+      "attribution": "author",
+      "conditions": "F1 value, self-built rehabilitation corpus, 5-fold cross-validation",
+      "evidence": [
+        {
+          "paragraph_id": "p52",
+          "quote": "The experimental results demonstrate that the BERT-Span model is more suitable for named entity recognition studies in rehabilitation medicine compared with the BERT-Softmax and BERT-BiLSTM-CRF baseline models"
+        },
+        {
+          "paragraph_id": "p42",
+          "quote": "a 5-fold cross-validation is employed"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_out_bbc",
+      "from": "S1_bertspan",
+      "to": "S1_bbc",
+      "relation": "outperforms",
+      "attribution": "author",
+      "conditions": "F1 gain after adding 7,500 model annotated data to the training set; common test set of 1,250 manually labeled data",
+      "evidence": [
+        {
+          "paragraph_id": "p46",
+          "quote": "In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT-Span has the highest increase of 1.8%"
+        },
+        {
+          "paragraph_id": "p45",
+          "quote": "Among the 2,500 manually labeled data, 1,250 data were randomly selected as a common test set for two sets of experiments"
+        },
+        {
+          "paragraph_id": "p45",
+          "quote": "a total of 2,500 manually annotated data and 7,500 model annotated data were obtained"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_bbc_soft",
+      "from": "S1_bbc",
+      "to": "S1_softmax",
+      "relation": "outperforms",
+      "attribution": "author",
+      "conditions": "recall (R) and F1-score on the self-built rehabilitation corpus",
+      "evidence": [
+        {
+          "paragraph_id": "p44",
+          "quote": "BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_m1",
+      "from": "S1_res",
+      "to": "S1_f1",
+      "relation": "measured_by",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "Compared to existing baseline models, our model achieved the highest F1 value for the named entity recognition task in the rehabilitation medicine corpus"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_m2",
+      "from": "S1_res2",
+      "to": "S1_f1",
+      "relation": "measured_by",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p46",
+          "quote": "In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT-Span has the highest increase of 1.8%"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_sup1",
+      "from": "S1_res",
+      "to": "S1_conc",
+      "relation": "supports",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "our model achieved the highest F1 value for the named entity recognition task in the rehabilitation medicine corpus"
+        },
+        {
+          "paragraph_id": "p52",
+          "quote": "The experimental results demonstrate that the BERT-Span model is more suitable for named entity recognition studies in rehabilitation medicine compared with the BERT-Softmax and BERT-BiLSTM-CRF baseline models"
+        }
+      ]
+    },
+    {
+      "id": "S1_e_sup2",
+      "from": "S1_res2",
+      "to": "S1_conc2",
+      "relation": "supports",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p46",
+          "quote": "BERT-Span has the highest increase of 1.8%. The amount of data is still an important factor limiting the performance of the model"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "S1 的 Figure 3 / Table 2 / Table 3 数值不在正文段落里，草稿未抄录也未推断任何表格数值。"
+  ]
+}

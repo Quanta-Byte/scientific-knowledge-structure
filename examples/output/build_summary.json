@@ -1,0 +1,106 @@
+{
+ "_example_note": "示例输出：由两篇公开演示论文的示例草稿生成，只用于说明格式与流程；不是评测案例的输入、答案或正式结果。",
+ "status": "success",
+ "status_reason": "全部节点/边的证据逐字命中，关系两端类型与来源合规，同名冲突均已处置",
+ "nodes": 38,
+ "edges": 61,
+ "nodes_by_type": {
+  "paper": 2,
+  "researcher": 11,
+  "task": 3,
+  "method": 10,
+  "metric": 1,
+  "dataset": 2,
+  "result": 5,
+  "conclusion": 4
+ },
+ "edges_by_relation": {
+  "instance_of": 3,
+  "addresses": 2,
+  "uses": 9,
+  "evaluated_on": 4,
+  "outperforms": 5,
+  "measured_by": 4,
+  "supports": 3,
+  "authored_by": 11,
+  "reported_in": 20
+ },
+ "cross_source_nodes": 4,
+ "merges": 4,
+ "not_merged": 8,
+ "evidence_verified": "127/151",
+ "queries": [
+  {
+   "id": "Q1",
+   "type": "neighbors",
+   "status": "answered",
+   "nodes": 7,
+   "edges": 6
+  },
+  {
+   "id": "Q2",
+   "type": "shared_across_sources",
+   "status": "answered",
+   "nodes": 4,
+   "edges": 0
+  },
+  {
+   "id": "Q3",
+   "type": "compare",
+   "status": "answered",
+   "nodes": 13,
+   "edges": 11
+  },
+  {
+   "id": "Q4",
+   "type": "evidence_of",
+   "status": "answered",
+   "nodes": 2,
+   "edges": 1
+  },
+  {
+   "id": "Q5",
+   "type": "path",
+   "status": "answered",
+   "nodes": 3,
+   "edges": 2
+  },
+  {
+   "id": "Q6",
+   "type": "search",
+   "status": "answered",
+   "nodes": 7,
+   "edges": 0
+  },
+  {
+   "id": "Q7",
+   "type": "by_type",
+   "status": "no_result",
+   "nodes": 0,
+   "edges": 0
+  },
+  {
+   "id": "Q8",
+   "type": "neighbors",
+   "status": "answered",
+   "nodes": 5,
+   "edges": 4
+  }
+ ],
+ "errors": 0,
+ "warnings": 0,
+ "contract_fields_unmapped": [],
+ "unresolved_collisions": 0,
+ "issues": [],
+ "outputs": [
+  "alignment_report.json",
+  "edges.csv",
+  "graph.dot",
+  "graph.json",
+  "graph.md",
+  "graph.svg",
+  "graph_preview.png",
+  "nodes.csv",
+  "queries.json"
+ ]
+}

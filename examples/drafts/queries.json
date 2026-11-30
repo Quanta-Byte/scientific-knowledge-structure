@@ -1,0 +1,139 @@
+{
+  "queries": [
+    {
+      "id": "Q1",
+      "question": "S1 的 BERT-Span 直接使用了哪些方法、解决什么任务、在哪个数据集上评测、优于哪些基线？",
+      "type": "neighbors",
+      "params": {
+        "start": "BERT-Span",
+        "depth": 1,
+        "direction": "out",
+        "relations": [
+          "uses",
+          "addresses",
+          "evaluated_on",
+          "outperforms"
+        ]
+      },
+      "answer": "BERT-Span 使用 BERT 和 Span，解决 rehabilitation named entity recognition，在 S1 自建康复语料上评测，并优于 BERT-softmax 与 BERT-BiLSTM-CRF。",
+      "cited": [
+        "S1_bertspan",
+        "S1_bert",
+        "S1_span",
+        "S1_task",
+        "S1_corpus",
+        "S1_softmax",
+        "S1_bbc"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "两篇论文之间共享了哪些方法、任务和指标概念？",
+      "type": "shared_across_sources",
+      "params": {
+        "types": [
+          "method",
+          "task",
+          "metric"
+        ]
+      },
+      "answer": "共享四个概念：named entity recognition、BERT、BiLSTM-CRF、F1；共享的只有概念，没有任何数据集、模型实例或结果跨篇共享。",
+      "cited": [
+        "S1_ner",
+        "S1_bert",
+        "S1_crf",
+        "S1_f1"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "S1 的 BERT-Span 与 S2 的 BERT-based tourism named entity recognition model 在图谱中有没有直接比较关系？",
+      "type": "compare",
+      "params": {
+        "a": "BERT-Span",
+        "b": "BERT-based tourism named entity recognition model"
+      },
+      "answer": "没有直接关系边：两个模型只通过共同使用的方法概念 BERT 相连，各自连接不同的任务、数据集与结果，图谱中不存在两者在同一数据集上的对比。",
+      "cited": [
+        "S1_bertspan",
+        "S2_model",
+        "S1_bert"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "“BERT-Span 优于 BERT-softmax”这条关系的原文证据是什么？",
+      "type": "evidence_of",
+      "params": {
+        "edge": "S1_e_out_soft"
+      },
+      "answer": "证据是 S1 结论段的对比陈述，评测设置为自建康复语料上的 F1 值与 5 折交叉验证。",
+      "cited": [
+        "S1_e_out_soft"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "S1 的训练集扩充结果与 S2 的平均 F1 结果在图谱中通过什么路径相连？",
+      "type": "path",
+      "params": {
+        "from": "highest increase of 1.8%",
+        "to": "average F1-score of 0.80",
+        "max_depth": 4
+      },
+      "answer": "路径只经过共享的指标概念 F1：S1 的结果 measured_by F1，F1 又是 S2 结果的度量指标。这只是共用指标，不构成两个结果可比的证据。",
+      "cited": [
+        "S1_res2",
+        "S1_f1",
+        "S2_res"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "图谱中与 CRF 相关的节点有哪些？",
+      "type": "search",
+      "params": {
+        "term": "CRF"
+      },
+      "answer": "三个节点：概念 BiLSTM-CRF、S1 的基线 BERT-BiLSTM-CRF、S2 转述的被引结果 BiLSTM-CRF-based model (75.25% in F1-score)；BERT-Span 的别名、说明与检索字段里不含 CRF，不在命中内。",
+      "cited": [
+        "S1_crf",
+        "S1_bbc",
+        "S2_cited"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "图谱中有哪些材料类（material）实体？",
+      "type": "by_type",
+      "params": {
+        "types": [
+          "material"
+        ]
+      },
+      "status": "no_result",
+      "reason": "两篇都是文本 NER 研究，正文没有报告物理材料、样品或试剂；图谱中没有 material 类型节点。"
+    },
+    {
+      "id": "Q8",
+      "question": "S1 这篇论文在图谱中登记了哪些作者？",
+      "type": "neighbors",
+      "params": {
+        "start": "P_S1",
+        "depth": 1,
+        "direction": "out",
+        "relations": [
+          "authored_by"
+        ]
+      },
+      "answer": "四位作者：Jinhong Zhong、Zhanxiang Xuan、Kang Wang、Zhou Cheng（来自语料清单，非正文段落）。",
+      "cited": [
+        "P_S1",
+        "R_S1_1",
+        "R_S1_2",
+        "R_S1_3",
+        "R_S1_4"
+      ]
+    }
+  ]
+}

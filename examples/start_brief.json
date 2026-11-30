@@ -1,0 +1,531 @@
+{
+ "_example_note": "示例输出：由两篇公开演示论文的示例草稿生成，只用于说明格式与流程；不是评测案例的输入、答案或正式结果。",
+ "stage": "ready",
+ "work_dir": "/app/work",
+ "out_dir": "/app/output",
+ "case": {
+  "case_json_found": true,
+  "case_id": "local-example-A",
+  "case_path": "/input/case.json",
+  "root_keys": [
+   "authors",
+   "case_id",
+   "doi",
+   "materials",
+   "output_contract",
+   "task",
+   "title"
+  ],
+  "note": "case.json 根上的 DOI/title/authors 只属于第一篇；其余论文以 corpus-manifest.json 与各自材料为准"
+ },
+ "output_contract": {
+  "fields": [
+   "case_id",
+   "status",
+   "graph",
+   "queries",
+   "alignment",
+   "evidence",
+   "uncertainties"
+  ],
+  "auto_mapped": {
+   "case_id": "case_id",
+   "status": "status",
+   "graph": "graph",
+   "queries": "queries",
+   "alignment": "alignment",
+   "evidence": "evidence",
+   "uncertainties": "uncertainties"
+  },
+  "need_contract_extra": [],
+  "hint": "need_contract_extra 非空时：在 work/contract_extra.json 里按字段名给出内容，可写 {\"$file\": \"相对 work 的文件路径\"} 引用整份文件"
+ },
+ "task_md": {
+  "chars": 63,
+  "focus_sentences": [
+   "对两篇论文建立同一个带证据的图谱：实体、关系、跨篇合并与不合并，至少 3 个查询。"
+  ]
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "source_id": "PMC10495977",
+   "title": "A BERT-Span model for Chinese named entity recognition in rehabilitation medicine",
+   "doi": "10.7717/peerj-cs.1535",
+   "authors": [
+    "Jinhong Zhong",
+    "Zhanxiang Xuan",
+    "Kang Wang",
+    "Zhou Cheng"
+   ],
+   "year": "2023",
+   "license": null,
+   "paragraphs": 65,
+   "chars": 33489,
+   "location": [
+    "jats_paragraph_id",
+    "synthetic_index"
+   ],
+   "synthetic_id_ratio": 0.169,
+   "mapping": [
+    "paragraph_or_parent_marker"
+   ],
+   "mapping_confidence": "high",
+   "files": [
+    "primary-material.json",
+    "primary-publisher.xml",
+    "material.json"
+   ],
+   "corpus_md": "corpus_S1.md"
+  },
+  {
+   "label": "S2",
+   "source_id": "PMC10773720",
+   "title": "BERT-based tourism named entity recognition: making use of social media for travel recommendations",
+   "doi": "10.7717/peerj-cs.1731",
+   "authors": [
+    "Dhomas Hatta Fudholi",
+    "Annisa Zahra",
+    "Septia Rani",
+    "Sheila Nurul Huda",
+    "Irving Vitra Paputungan",
+    "Zainudin Zukhri",
+    "Kaize Shi"
+   ],
+   "year": "2023",
+   "license": null,
+   "paragraphs": 54,
+   "chars": 30416,
+   "location": [
+    "jats_paragraph_id",
+    "synthetic_index"
+   ],
+   "synthetic_id_ratio": 0.093,
+   "mapping": [
+    "paragraph_or_parent_marker"
+   ],
+   "mapping_confidence": "high",
+   "files": [
+    "secondary-material.json",
+    "secondary-publisher.xml",
+    "material.json"
+   ],
+   "corpus_md": "corpus_S2.md"
+  }
+ ],
+ "anomalies": [
+  "authors_from_material_file: `PMC10773720` 的清单条目未列作者，已取自材料文件自带信息",
+  "format_duplicates_dropped: 102 个段落与另一格式里的段落同文但编号不同，已只保留材料自带编号的一份（同篇多格式不算跨篇证据）"
+ ],
+ "notes": [],
+ "input_files": [
+  {
+   "file": "case.json",
+   "kind": "json",
+   "bytes": 664,
+   "role": "task_or_meta"
+  },
+  {
+   "file": "corpus-manifest.json",
+   "kind": "json",
+   "bytes": 1025,
+   "role": "paper_material"
+  },
+  {
+   "file": "material.json",
+   "kind": "json",
+   "bytes": 82972,
+   "role": "paper_material"
+  },
+  {
+   "file": "primary-material.json",
+   "kind": "json",
+   "bytes": 45255,
+   "role": "paper_material"
+  },
+  {
+   "file": "primary-publisher.xml",
+   "kind": "xml",
+   "bytes": 142811,
+   "role": "paper_material"
+  },
+  {
+   "file": "secondary-material.json",
+   "kind": "json",
+   "bytes": 34709,
+   "role": "paper_material"
+  },
+  {
+   "file": "secondary-publisher.xml",
+   "kind": "xml",
+   "bytes": 81129,
+   "role": "paper_material"
+  },
+  {
+   "file": "task.md",
+   "kind": "text",
+   "bytes": 176,
+   "role": "task_or_meta"
+  }
+ ],
+ "location_semantics": "paragraph_id 为材料自带段落标识（JATS 段落 ID 等）；synthetic_id=true 的编号是本脚本自建；只有 PDF 抽取才对应真实页码",
+ "alignment_hints": {
+  "shared_terms": [
+   {
+    "term": "BERT",
+    "per_source": {
+     "PMC10495977": 7,
+     "PMC10773720": 10
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p02"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p02"
+     ]
+    }
+   },
+   {
+    "term": "NER",
+    "per_source": {
+     "PMC10495977": 6,
+     "PMC10773720": 19
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p06"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p02"
+     ]
+    }
+   },
+   {
+    "term": "CRF",
+    "per_source": {
+     "PMC10495977": 5,
+     "PMC10773720": 3
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p06"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p09"
+     ]
+    }
+   },
+   {
+    "term": "BiLSTM-CRF",
+    "per_source": {
+     "PMC10495977": 4,
+     "PMC10773720": 2
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p11"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p10"
+     ]
+    }
+   },
+   {
+    "term": "BiLSTM",
+    "per_source": {
+     "PMC10495977": 3,
+     "PMC10773720": 2
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p11"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p09"
+     ]
+    }
+   },
+   {
+    "term": "F1-score",
+    "per_source": {
+     "PMC10495977": 1,
+     "PMC10773720": 8
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p44"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p03"
+     ]
+    }
+   },
+   {
+    "term": "BERT-BiLSTM-CRF",
+    "per_source": {
+     "PMC10495977": 7,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p13"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p10"
+     ]
+    }
+   },
+   {
+    "term": "RNN",
+    "per_source": {
+     "PMC10495977": 2,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p11"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p09"
+     ]
+    }
+   },
+   {
+    "term": "SVM",
+    "per_source": {
+     "PMC10495977": 2,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p06"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p09"
+     ]
+    }
+   },
+   {
+    "term": "Transformers BERT",
+    "per_source": {
+     "PMC10495977": 2,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p02"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p02"
+     ]
+    }
+   },
+   {
+    "term": "BiLSTM and CRF",
+    "per_source": {
+     "PMC10495977": 1,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p13"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p10"
+     ]
+    }
+   },
+   {
+    "term": "Considering",
+    "per_source": {
+     "PMC10495977": 1,
+     "PMC10773720": 1
+    },
+    "example": {
+     "PMC10495977": [
+      "PMC10495977",
+      "p15"
+     ],
+     "PMC10773720": [
+      "PMC10773720",
+      "p37"
+     ]
+    }
+   }
+  ],
+  "abbreviations_defined": [
+   {
+    "abbr": "BERT",
+    "expansion": "bidirectionalencoderrepresentationfromtransformers"
+   },
+   {
+    "abbr": "UNWTO",
+    "expansion": "worldtourismorganization"
+   }
+  ],
+  "ambiguous_abbreviations": [
+   {
+    "abbr": "BERT",
+    "expansions": [
+     "bidirectionalencoderrepresentationfromtransformers",
+     "bidirectionalencoderrepresentationsfromtransformers"
+    ]
+   }
+  ],
+  "note": "这些只是“跨篇可能同一对象”的候选，不是结论；合并前必须分别读两篇的原句并写依据"
+ },
+ "outline": [
+  "[S1|p01] § Background (761字) Due to various factors such as the increasing aging of the population and the upgrad",
+  "[S1|p02] § Methods (612字) In order to accomplish this objective, we construct the BERT-Span model to complete ",
+  "[S1|p03] § Result (322字) Compared to existing baseline models, our model achieved the highest F1 value for th",
+  "[S1|p04] § Conclusion (283字) The BERT-Span model can effectively identify and extract entity knowledge in the fie",
+  "[S1|p05] § Introduction (1433字) With the steady growth of the economy and the continuous improvement of living stand",
+  "[S1|p06] § Introduction (1873字) Knowledge graph, as a state-of-the-art technology, plays a pivotal role in transform",
+  "[S1|p07] § Introduction (1278字) At present, apart from some voluntary forms of rehabilitation communities on the Int",
+  "[S1|p08] § Introduction (54字) The main contributions of this article are as follows:",
+  "[S1|p09] § Introduction (270字) (1) In view of the complexity and diversity of rehabilitation medical texts and the ",
+  "[S1|p10] § Introduction (320字) (2) Combined with the results of annotation and the knowledge in the field of rehabi",
+  "[S1|p11] § Basic neural network (1484字) Initially, convolutional neural networks (CNN), recurrent neural networks (RNN), Bi-",
+  "[S1|p12] § Neural network integrating attention mechanism (2627字) With the development of the research, the simple neural network model has exposed so",
+  "[S1|p13] § Transfer learning (2168字) However, numerous tasks in NER require a large amount of annotated data, and NER in ",
+  "[S1|p14] § Transfer learning (1322字) In summary, the algorithmic technology employed for NER tasks is steadily advancing,",
+  "[S1|p15] § Data preparation (961字) Portions of this text were previously published as part of a preprint (Zhong et al.,",
+  "[S1|p16] § Data preparation (671字) Since there is no unified standard for naming entity identification in the field of ",
+  "[S1|p17] § Corpus construction (392字) Referring to the existing medical corpus, we have built a corpus in the field of reh",
+  "[S1|p18] § Corpus construction (867字) In order to ensure the accuracy of annotation, we primarily relies on manual annotat",
+  "[S1|p19] § Corpus construction (479字) Based on the above standard principles and workflow of annotation, we complete annot",
+  "[S1|p20] § Corpus construction (195字) To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and m",
+  "[S1|p21] § BERT-Span model (397字) Chinese rehabilitation medicine field vocabulary is rare, word structure is complex,",
+  "[S1|p22] § BERT-Span model (408字) The sentences in the text are vectorized and fed into BERT, which leverages the mask",
+  "[S1|p23] § BERT-Span model (517字) There are a greater number of long medical entities and nested medical entities in r",
+  "[S1|p24] § BERT-Span model (350字) The Span model uses double sequence tagging in the decoding process. One sequence is",
+  "[S1|p25] § BERT-Span model (534字) Since there may be multiple entities belonging to the same category in the input tex",
+  "[S1|p26] § BERT-Span model (111字) ${P_{start}} = soft\\max eachrow(E \\cdot {T_{start}}) \\in {R^{n \\times 2}}$ Pstart=so",
+  "[S1|p27] § BERT-Span model (158字) ${P_{end}} = soft\\max eachrow\\left( {E + one - hot({P_{start}})\\cdot {T_{end}}} \\rig",
+  "[S1|p28] § BERT-Span model (150字) $${{{\\mathrm{\\hat I}}}_{_{start}}} = \\left\\{ {i|\\arg \\max (P_{start}^{(i)}) = 1,i = ",
+  "[S1|p29] § BERT-Span model (150字) $${{{\\mathrm{\\hat I}}}_{{\\mathrm{end}}}} = \\left\\{ {j|\\arg \\max (P_{end}^{(j)}) = 1,",
+  "[S1|p30] § BERT-Span model (173字) (1) $${P_{{i_{start}},{j_{end}}}} = sigmo id\\left( {m \\cdot concat\\left( {{E_{{i_{st",
+  "[S1|p31] § BERT-Span model (1252字) Obtain the representation matrix E from the output of BERT, the model first predicts",
+  "[S1|p32] § BERT-Span model (966字) The loss function L consists of three parts: the entity start position loss function",
+  "[S1|p33] § BERT-Span model (83字) ${L_{start}} = CE\\left( {{P_{start}},{Y_{start}}} \\right)$ Lstart=CE(Pstart,Ystart)",
+  "[S1|p34] § BERT-Span model (71字) ${L_{end}} = CE\\left( {{P_{end}},{Y_{end}}} \\right)$ Lend=CE(Pend,Yend)",
+  "[S1|p35] § BERT-Span model (105字) Lspan=CE(Pstart, end,Ystart, end) ${L_{span}} = CE\\left( {{P_{start, \\,end}},{Y_{sta",
+  "[S1|p36] § BERT-Span model (91字) (2) $$L = \\alpha {L_{start}} + \\beta {L_{end}} + \\gamma {L_{span}}$$ L=αLstart+βLend",
+  "[S1|p37] § Results and discussion (944字) In this section, we compare our propose model with several baseline models and analy",
+  "[S1|p38] § Results and discussion (483字) We use the most commonly used evaluation metrics in the field of named entity recogn",
+  "[S1|p39] § Results and discussion (51字) $P = \\displaystyle{{TP} \\over {TP + FP}}$ P=TPTP+FP",
+  "[S1|p40] § Results and discussion (51字) $R = \\displaystyle{{TP} \\over {TP + FN}}$ R=TPTP+FN",
+  "[S1|p41] § Results and discussion (57字) (3) $$F1 = \\displaystyle{{2PR} \\over {P + R}}$$ F1=2PRP+R",
+  "[S1|p42] § A comparative experiment of different models in the same corpus (333字) Figure 3 illustrates the performance of the BERT-Span compared to the BERT-softmax, ",
+  "[S1|p43] § Comparison of model performance for the same data set. (286字) BERT-softmax, bidirectional encoder representation from transformers-softmax; BERT-B",
+  "[S1|p44] § A comparative experiment of different models in the same corpus (835字) It can be seen that with the auxiliary of the pre-trained language model BERT, these",
+  "[S1|p45] § A comparative experiment on different corpora (592字) Table 2 illustrates the effect of different corpus sizes on model performance. The B",
+  "[S1|p46] § A comparative experiment on different corpora (561字) From the table, it is clear that the performance of all three models is significantl",
+  "[S1|p47] § Exploration of the recognition accuracy of different entities (156字) Table 3 presents a comprehensive analysis of the BERT-Span model’s performance in id",
+  "[S1|p48] § Exploration of the recognition accuracy of different entities (577字) As can be seen from the table, there are considerable differences in the recognition",
+  "[S1|p49] § Exploration of the recognition accuracy of different entities (259字) The size of the dataset and the distribution of the labels have an impact on the fin",
+  "[S1|p50] § Exploration of the recognition accuracy of different entities (230字) We collated the number of each entity in the dataset, the number of low-frequency en",
+  "[S1|p51] § Exploration of the recognition accuracy of different entities (1332字) We can see that “dysfunction and performance” has the lowest percentage of low frequ",
+  "[S1|p52] § Conclusions (886字) Named entity recognition in rehabilitation medicine is an important step in many reh",
+  "[S1|p53] § Conclusions (432字) However, there are some limitations of our study. On the one hand, we have only vali",
+  "[S1|p54] § Conclusions (354字) In the future, we would apply our model to the actual rehabilitation medicine text a",
+  "[S1|x-p55] (124字) The authors would like to thank all members of the research team for their technical",
+  "[S1|x-p56] § Competing Interests (58字) The authors declare that they have no competing interests.",
+  "[S1|x-p57] § Author Contributions (205字) Jinhong Zhong conceived and designed the experiments, performed the experiments, ana",
+  "[S1|x-p58] § Author Contributions (187字) Zhanxiang Xuan conceived and designed the experiments, performed the experiments, pe",
+  "[S1|x-p59] § Author Contributions (90字) Kang Wang analyzed the data, prepared figures and/or tables, and approved the final ",
+  "[S1|x-p60] § Author Contributions (112字) Zhou Cheng conceived and designed the experiments, prepared figures and/or tables, a",
+  "[S1|x-p61] § Data Availability (67字) The following information was supplied regarding data availability:",
+  "[S1|x-p62] § Data Availability (53字) Code and raw data are available at GitHub and Zenodo:",
+  "[S1|x-p63] § Data Availability (39字) https://github.com/jamesXuan/BERT-Span.",
+  "[S1|x-p64] § Data Availability (101字) Zhanxiang Xuan. (2023). BERT-Span dataset [Data set]. Zenodo. https://doi.org/10.528",
+  "[S1|x-p65] § Data Availability (146字) The experimental data in this article are from the rehabilitation guide of stroke an",
+  "[S2|x-p1] (21字) Corresponding author.",
+  "[S2|historyarticle-meta1-p1] (64字) Received 2022 Jun 10; Accepted 2023 Nov 9; Collection date 2023.",
+  "[S2|supplemental-information-p1] § Supplemental Information (36字) Click here for additional data file.",
+  "[S2|funding-statement1-p1] § Funding Statement (46字) The authors received no funding for this work.",
+  "[S2|_adsm93_-p1] § Supplementary Materials (36字) Click here for additional data file.",
+  "[S2|p01] § Background (545字) Social media has become a massive encyclopedia of almost anything due to its content",
+  "[S2|p02] § Methods (630字) To overcome this problem, we developed Bidirectional Encoder Representations from Tr",
+  "[S2|p03] § Results (247字) The model achieved an average F1-score of 0.80 and has been implemented into a trave",
+  "[S2|p04] § Discussion (400字) Based on the survey that we conducted to target respondents who have never visited a",
+  "[S2|p05] § Abstract (67字) Keywords: BERT, Named entity recognition, Traveling, Recommendation",
+  "[S2|p06] § Introduction (670字) For some people, traveling is a thrilling experience. It allows them to try new thin",
+  "[S2|p07] § Introduction (1193字) People usually plan which destinations they wish to see before going on vacation. Va",
+  "[S2|p08] § Introduction (522字) Named entity recognition (NER) is a method that is believed to solve these issues. N",
+  "[S2|p09] § Introduction (1361字) In NER task, there are three basic approaches: lexicon-based, rule-based, and machin",
+  "[S2|p10] § Introduction (2794字) NER has been researched in a variety of domains. The BiLSTM-CRF model is utilized in",
+  "[S2|p11] § Introduction (1197字) NER has been used in various works in the tourism domain (Cheng et al., 2020; Vijaya",
+  "[S2|p12] § Introduction (607字) A BERT-based NER model is proposed in this article to support tourism destination re",
+  "[S2|p13] § Materials & Methods (571字) The aim of our resaerch is to develop a recommendation engine in tourism domain that",
+  "[S2|p14] § Data retrieval and preprocessing (1078字) We gathered the data for this study by crawling the web for numerous English travel ",
+  "[S2|p15] § Data labeling (768字) Swarbrooke & Page (2002) proposed tourist attraction categories, namely natural, man",
+  "[S2|p16] § Data labeling (833字) Such labels are partially adopted in our study. Natural is used to classify places w",
+  "[S2|p17] § Data labeling (771字) We employed the IOB tagging format in this work, with B-label indicating a token at ",
+  "[S2|p18] § Modeling (344字) In this study, we used a model that had been pre-trained utilizing BERT to perform t",
+  "[S2|p19] § Modeling (954字) As BERT depends on the tokenization at the word piece level, we decided to initially",
+  "[S2|p20] § Modeling (655字) To select the best model, we applied hyperparameter tuning to the model architecture",
+  "[S2|p21] § Evaluation (492字) After completing the training procedure, we used the testing dataset to evaluate our",
+  "[S2|p22] § Evaluation (854字) In addition to the F1-score, a survey on potential users is conducted as part of the",
+  "[S2|p23] § Development (371字) As a proof of concept in delivering the recommendations, a web-based application is ",
+  "[S2|p24] § Results (1102字) Finding the best hyperparameter setup that results in the best model in terms of F1-",
+  "[S2|p25] § Results (846字) Table 3 shows the performance metrics score for all categories, including precision,",
+  "[S2|p26] § Results (497字) We also built a simple web-based application to implement the NER model for extracti",
+  "[S2|p27] § Results (483字) We have created a web-based application to use the NER model to extract tourist attr",
+  "[S2|p28] § Results (576字) The contents of the articles in the URLs were scraped automatically after the URLs w",
+  "[S2|p29] § Results (538字) We are not considering whether the review is good or negative in this study. On the ",
+  "[S2|p30] § Results (495字) The survey was completed by 40 people ranging in age from 17 to 54. They never went ",
+  "[S2|p31] § Discussion (584字) As a technique to label a phrase inside a sentence, NER can be utilized in this rese",
+  "[S2|p32] § Discussion (1274字) We have developed a NER model in tourism to detect tourism destinations from any Eng",
+  "[S2|p33] § Discussion (681字) Despite these limitations, the recommendations from our approach are pretty suitable",
+  "[S2|p34] § Discussion (2061字) If we focus on the NER model itself, study (Cheng et al., 2020; Bouabdallaoui et al.",
+  "[S2|p35] § Conclusions (410字) Social media and community information on the web in the tourism industry allows clu",
+  "[S2|p36] § Conclusions (690字) We created BERT-based tourism named entity recognition model that highlights tourist",
+  "[S2|p37] § Conclusions (580字) To evaluate the recommendation system, we ran a survey to target respondents who hav",
+  "[S2|p38] § Funding Statement (46字) The authors received no funding for this work.",
+  "[S2|p39] § Competing Interests (53字) The authors declare there are no competing interests.",
+  "[S2|p40] § Author Contributions (212字) Dhomas Hatta Fudholi conceived and designed the experiments, performed the experimen",
+  "[S2|p41] § Author Contributions (152字) Annisa Zahra performed the experiments, analyzed the data, performed the computation",
+  "[S2|p42] § Author Contributions (203字) Septia Rani conceived and designed the experiments, performed the experiments, analy",
+  "[S2|p43] § Author Contributions (209字) Sheila Nurul Huda conceived and designed the experiments, performed the experiments,",
+  "[S2|p44] § Author Contributions (156字) Irving Vitra Paputungan conceived and designed the experiments, analyzed the data, a",
+  "[S2|p45] § Author Contributions (129字) Zainudin Zukhri conceived and designed the experiments, authored or reviewed drafts ",
+  "[S2|p46] § Data Availability (67字) The following information was supplied regarding data availability:",
+  "[S2|p47] § Data Availability (89字) The modeling code, implementation code, and data are available in the Supplemental F",
+  "[S2|p48] § Data Availability Statement (67字) The following information was supplied regarding data availability:",
+  "[S2|p49] § Data Availability Statement (89字) The modeling code, implementation code, and data are available in the Supplemental F"
+ ],
+ "outline_total": 119,
+ "files_in_work": [
+  "alignment_hints.json",
+  "changes.jsonl",
+  "corpus_S1.md",
+  "corpus_S2.md",
+  "corpus_index.json",
+  "paragraphs.jsonl"
+ ],
+ "next": "1) 读 task_md.focus_sentences，确定要抽的实体/关系类型与要回答的查询；2) 用 grep_corpus.py --pattern/--show/--range 读关键段落（每篇先读摘要、方法、结果、结论）；3) 逐篇写 work/graph_part_<S?>.json；4) 写 work/graph_part_S0_boundaries.json 与 work/queries.json；5) 运行 check_and_build.py，按 validation_report.json 修到 error=0"
+}

@@ -1,0 +1,73 @@
+# python tests/run_tests.py <临时目录>  的完整输出（本机 Windows / Python 3.13）
+临时目录: <临时目录>
+PASS  test corpus generated
+PASS  start.py on manifest case: exit 0
+PASS  start.py brief reports two sources
+PASS  start.py brief reports case_id
+PASS  start.py brief lists need_contract_extra
+PASS  start.py wrote partial result.json with case_id
+PASS  positive example: exit 0
+PASS  positive example: status success
+PASS  positive example: no errors
+PASS  positive example: graph size
+PASS  positive example: result.json carries case_id and all contract fields
+PASS  output file written: result.json
+PASS  output file written: graph.json
+PASS  output file written: graph.md
+PASS  output file written: graph.dot
+PASS  output file written: nodes.csv
+PASS  output file written: edges.csv
+PASS  output file written: queries.json
+PASS  output file written: alignment_report.json
+PASS  output file written: validation_report.json
+PASS  positive example: >= 3 queries, one no_result
+PASS  positive example: answered queries have nodes
+PASS  positive example: paper nodes auto-created
+PASS  positive example: mermaid + dot present
+PASS  positive example: rendered PNG + SVG preview
+PASS  grep --outline exit 0
+PASS  grep --pattern hit exit 0
+PASS  grep --pattern miss exit 1
+PASS  grep --show prints the paragraph
+PASS  grep --raw exit 0
+PASS  index builds
+PASS  exit code 2 when errors
+PASS  status partial
+PASS  E_QUOTE_NOT_FOUND for typo quote
+PASS  E_QUOTE_OTHER_SOURCE for mis-attributed quote
+PASS  E_RELATION_TYPE for wrong direction
+PASS  W_NO_CONDITION
+PASS  E_EDGE_NO_EVIDENCE
+PASS  E_MERGE_INSTANCE for cross-paper instance merge
+PASS  E_MERGE_NO_BASIS
+PASS  E_EDGE_SOURCE for cross-paper edge with one-sided evidence
+PASS  E_DUP_NODE for same-name duplicates in one paper
+PASS  E_QUERY_EMPTY
+PASS  E_CITED_OUTSIDE
+PASS  E_QUERY_TYPE
+PASS  E_QUERY_NODE_NOT_FOUND
+PASS  E_QUERY_NOT_EMPTY
+PASS  invalid edges are dropped
+PASS  invalid instance merge not applied
+PASS  validation_report lists every error
+   errors=15 warnings=3
+PASS  incremental: id collision with base graph is rejected
+PASS  incremental: cross-paper outperforms evidence rejected (E_EDGE_SOURCE)
+PASS  incremental: old draft already in base is skipped silently
+PASS  incremental: base node ids preserved
+PASS  incremental: new node added
+PASS  incremental: update_report written
+PASS  incremental: query executed on merged graph
+PASS  variant B (no manifest, no paragraph markers): two sources
+PASS  variant C (publisher XML + unlabelled list): two sources
+PASS  variant D (second paper missing, manifest truncated): one source + anomalies
+PASS  variant E (DOI-keyed JSON, text in runs arrays): two sources with DOI and title
+PASS  variant F (plain text + scanned PDF): two text sources, PDF reported unparsed
+PASS  variant G (namespaced publisher XML only): two sources, DOI/title/authors filled
+PASS  variant G: authors parsed from namespaced XML
+PASS  empty input: exit 3 cannot_determine
+PASS  start.py on empty input: exit 3
+PASS  no drafts at all: exit 3
+PASS  inspect_case.py without case.json: exit 1 with hint
+
+ALL PASS: 0 failed

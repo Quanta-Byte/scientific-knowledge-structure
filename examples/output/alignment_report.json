@@ -1,0 +1,400 @@
+{
+  "merges": [
+    {
+      "absorbed": "S2_ner",
+      "absorbed_name": "named entity recognition",
+      "kept": "S1_ner",
+      "type": "task",
+      "basis_type": "same_definition",
+      "reason": "两篇对同一任务的界定一致：S1 p06“automatically extracting predefined entities”，S2 p08“assigns labels (classes) or semantic categories to words or phrases”。合并的是任务概念，不表示两篇的任务设定（语言、领域、实体类别）相同。",
+      "sources_joined": [
+        "PMC10495977",
+        "PMC10773720"
+      ]
+    },
+    {
+      "absorbed": "S2_bert",
+      "absorbed_name": "BERT",
+      "kept": "S1_bert",
+      "type": "method",
+      "basis_type": "same_identifier",
+      "reason": "两篇都把 BERT 归于同一出处：S1 p13 与 S2 p18 均写“Devlin et al. (2018)”，S2 p09 与 S1 p43 对缩写的展开一致。合并的仅是方法概念，不涉及任一篇训练出的模型实例。",
+      "sources_joined": [
+        "PMC10495977",
+        "PMC10773720"
+      ]
+    },
+    {
+      "absorbed": "S2_crf",
+      "absorbed_name": "BiLSTM-CRF",
+      "kept": "S1_crf",
+      "type": "method",
+      "basis_type": "same_definition",
+      "reason": "两篇指的是同一种序列标注架构（BiLSTM 编码 + CRF 解码）：S1 p44 以此作基线，S2 p33 指作者先前用该架构训练的模型。只合并架构概念；S1 训练的 BERT-BiLSTM-CRF 与 S2 先前工作的模型是两个实例，不合并。",
+      "sources_joined": [
+        "PMC10495977",
+        "PMC10773720"
+      ]
+    },
+    {
+      "absorbed": "S2_f1",
+      "absorbed_name": "F1-score",
+      "kept": "S1_f1",
+      "type": "metric",
+      "basis_type": "same_definition",
+      "reason": "指标定义相同：S2 p21 写明 F1-score 是 precision 与 recall 的调和平均，S1 p38/p44 以同一名称报告 NER 结果。合并的是指标定义；两篇的 F1 数值来自不同数据集与评测协议，不能相互比较。",
+      "sources_joined": [
+        "PMC10495977",
+        "PMC10773720"
+      ]
+    }
+  ],
+  "not_merged": [
+    {
+      "a": "S1_corpus",
+      "b": "S2_data",
+      "node_ids": [
+        "S1_corpus",
+        "S2_data"
+      ],
+      "reason": "S1 的语料是自建中文康复医学语料（收集 10,000 篇，人工标注 2,500 篇），S2 的数据是爬取的英文旅游文章（92 篇、183,507 个词元）。两者只是都被称作 dataset/corpus，不是同一数据集，样本与统计量不能拼接。",
+      "kind": "node_pair"
+    },
+    {
+      "a": "S1_task",
+      "b": "S2_task",
+      "node_ids": [
+        "S1_task",
+        "S2_task"
+      ],
+      "reason": "同名前缀下是两个任务设定：S1 是中文康复医学 NER（六类实体，含长实体与嵌套实体），S2 是英文旅游目的地 NER（三类目的地）。二者只通过通用概念 named entity recognition 相连。",
+      "kind": "node_pair"
+    },
+    {
+      "a": "S1_bertspan",
+      "b": "S2_model",
+      "node_ids": [
+        "S1_bertspan",
+        "S2_model"
+      ],
+      "reason": "两个模型实例虽然都基于 BERT，但解码方式、训练数据、语言都不同，两篇之间没有同一数据集上的对比实验，不能合并也不能判定谁更好。",
+      "kind": "node_pair"
+    },
+    {
+      "a": "S1_res",
+      "b": "S2_res",
+      "node_ids": [
+        "S1_res",
+        "S2_res"
+      ],
+      "reason": "两个 F1 结果来自不同数据集与不同评测协议（S1：自建语料、5 折交叉验证、数值仅在图中；S2：80:20 划分的测试集、平均 F1 0.80）。不得把二者合成“BERT 类方法更优”之类的跨篇结论，也不比较高低。",
+      "kind": "node_pair"
+    },
+    {
+      "a": {
+        "name": "dataset",
+        "source_id": "S1"
+      },
+      "b": {
+        "name": "dataset",
+        "source_id": "S2"
+      },
+      "node_ids": [],
+      "reason": "通用词 dataset 在两篇正文都出现，但不指同一物理数据集；相同通用术语不等于同一对象，故不建跨篇 dataset 节点。",
+      "kind": "surface_pair"
+    },
+    {
+      "a": "S2_task",
+      "b": {
+        "name": "tourism named entity recognition",
+        "source_id": "S2"
+      },
+      "node_ids": [
+        "S2_task"
+      ],
+      "reason": "S2 p11 的 “tourism named entity recognition” 指 Vijayakrishna & Sobha (2008) 在泰米尔数据集上的被引工作（F1 80.44%），与 S2 本文的英文旅游 NER 同名但不是同一对象，未并入 S2_task。",
+      "kind": "surface_pair"
+    },
+    {
+      "a": "S1_bbc",
+      "b": {
+        "name": "BERT-BiLSTM-CRF",
+        "source_id": "S1"
+      },
+      "node_ids": [
+        "S1_bbc"
+      ],
+      "reason": "S1 p13 的 BERT-BiLSTM-CRF 是转述 Zhang et al. (2019) 的模型，S1 p42/p44 的 BERT-BiLSTM-CRF 是本文训练的基线；同名但不是同一模型实例，只把本文基线建成节点。",
+      "kind": "surface_pair"
+    },
+    {
+      "a": "S2_cited",
+      "b": "S1_crf",
+      "node_ids": [
+        "S2_cited",
+        "S1_crf"
+      ],
+      "reason": "S2 转述的被引结果（75.25% in F1-score）是某一次实验的数值，BiLSTM-CRF 是架构概念；一个是 result 实例、一个是 method 概念，类型不同，不合并，各自保留。",
+      "kind": "node_pair"
+    }
+  ],
+  "collisions": [],
+  "similar_names": [],
+  "shared_term_hints": [
+    {
+      "term": "BERT",
+      "per_source": {
+        "PMC10495977": 7,
+        "PMC10773720": 10
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p02"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p02"
+        ]
+      }
+    },
+    {
+      "term": "NER",
+      "per_source": {
+        "PMC10495977": 6,
+        "PMC10773720": 19
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p06"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p02"
+        ]
+      }
+    },
+    {
+      "term": "CRF",
+      "per_source": {
+        "PMC10495977": 5,
+        "PMC10773720": 3
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p06"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    },
+    {
+      "term": "BiLSTM-CRF",
+      "per_source": {
+        "PMC10495977": 4,
+        "PMC10773720": 2
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p11"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p10"
+        ]
+      }
+    },
+    {
+      "term": "BiLSTM",
+      "per_source": {
+        "PMC10495977": 3,
+        "PMC10773720": 2
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p11"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    },
+    {
+      "term": "F1-score",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 8
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p44"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p03"
+        ]
+      }
+    },
+    {
+      "term": "BERT-BiLSTM-CRF",
+      "per_source": {
+        "PMC10495977": 7,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p13"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p10"
+        ]
+      }
+    },
+    {
+      "term": "RNN",
+      "per_source": {
+        "PMC10495977": 2,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p11"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    },
+    {
+      "term": "SVM",
+      "per_source": {
+        "PMC10495977": 2,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p06"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    },
+    {
+      "term": "Transformers BERT",
+      "per_source": {
+        "PMC10495977": 2,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p02"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p02"
+        ]
+      }
+    },
+    {
+      "term": "BiLSTM and CRF",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p13"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p10"
+        ]
+      }
+    },
+    {
+      "term": "Considering",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p15"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p37"
+        ]
+      }
+    },
+    {
+      "term": "Devlin",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p13"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p18"
+        ]
+      }
+    },
+    {
+      "term": "LSTM",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p12"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    },
+    {
+      "term": "Markov",
+      "per_source": {
+        "PMC10495977": 1,
+        "PMC10773720": 1
+      },
+      "example": {
+        "PMC10495977": [
+          "PMC10495977",
+          "p06"
+        ],
+        "PMC10773720": [
+          "PMC10773720",
+          "p09"
+        ]
+      }
+    }
+  ]
+}

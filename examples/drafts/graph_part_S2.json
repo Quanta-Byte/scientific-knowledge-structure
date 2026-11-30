@@ -1,0 +1,485 @@
+{
+  "source_id": "S2",
+  "nodes": [
+    {
+      "id": "S2_ner",
+      "type": "task",
+      "scope": "concept",
+      "name": "named entity recognition",
+      "aliases": [
+        "NER"
+      ],
+      "description": "S2 对 NER 的定义：给文本中的词或短语分配标签或语义类别。与 S1 指向同一通用任务，合并为同一概念节点。",
+      "attribution": "author",
+      "merge_into": "S1_ner",
+      "merge_basis": {
+        "basis_type": "same_definition",
+        "reason": "两篇对同一任务的界定一致：S1 p06“automatically extracting predefined entities”，S2 p08“assigns labels (classes) or semantic categories to words or phrases”。合并的是任务概念，不表示两篇的任务设定（语言、领域、实体类别）相同。"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "p08",
+          "quote": "Named entity recognition (NER) is a method that is believed to solve these issues"
+        },
+        {
+          "paragraph_id": "p08",
+          "quote": "NER assigns labels (classes) or semantic categories to words or phrases found in a text"
+        }
+      ]
+    },
+    {
+      "id": "S2_bert",
+      "type": "method",
+      "scope": "concept",
+      "name": "BERT",
+      "aliases": [
+        "bidirectional encoder representations from transformers"
+      ],
+      "description": "S2 所用的预训练语言模型，同样引自 Devlin et al. (2018)。与 S1 合并为同一方法概念；两篇各自加载的权重（S2 用 BERT-base-cased）不是同一模型实例。",
+      "attribution": "author",
+      "merge_into": "S1_bert",
+      "merge_basis": {
+        "basis_type": "same_identifier",
+        "reason": "两篇都把 BERT 归于同一出处：S1 p13 与 S2 p18 均写“Devlin et al. (2018)”，S2 p09 与 S1 p43 对缩写的展开一致。合并的仅是方法概念，不涉及任一篇训练出的模型实例。"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "p18",
+          "quote": "we used a model that had been pre-trained utilizing BERT to perform the NER task"
+        },
+        {
+          "paragraph_id": "p18",
+          "quote": "It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional representations from the unlabeled text"
+        }
+      ]
+    },
+    {
+      "id": "S2_crf",
+      "type": "method",
+      "scope": "concept",
+      "name": "BiLSTM-CRF",
+      "description": "S2 中作为对比对象的架构：作者先前工作（Zahra, Hidayatullah & Rani, 2022）用它开发 NER 模型。与 S1 的 BiLSTM-CRF 是同类架构，合并为概念。",
+      "attribution": "author",
+      "merge_into": "S1_crf",
+      "merge_basis": {
+        "basis_type": "same_definition",
+        "reason": "两篇指的是同一种序列标注架构（BiLSTM 编码 + CRF 解码）：S1 p44 以此作基线，S2 p33 指作者先前用该架构训练的模型。只合并架构概念；S1 训练的 BERT-BiLSTM-CRF 与 S2 先前工作的模型是两个实例，不合并。"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "p33",
+          "quote": "experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022)"
+        },
+        {
+          "paragraph_id": "p10",
+          "quote": "The BiLSTM-CRF model is utilized in the biomedical arena to recognize drug names in biomedical publications"
+        }
+      ]
+    },
+    {
+      "id": "S2_f1",
+      "type": "metric",
+      "scope": "concept",
+      "name": "F1-score",
+      "description": "S2 的评价指标，定义为精确率与召回率的调和平均。与 S1 的 F1 合并为同一指标概念。",
+      "attribution": "author",
+      "merge_into": "S1_f1",
+      "merge_basis": {
+        "basis_type": "same_definition",
+        "reason": "指标定义相同：S2 p21 写明 F1-score 是 precision 与 recall 的调和平均，S1 p38/p44 以同一名称报告 NER 结果。合并的是指标定义；两篇的 F1 数值来自不同数据集与评测协议，不能相互比较。"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "p21",
+          "quote": "The F1-score is the harmonic mean of precision and recall"
+        },
+        {
+          "paragraph_id": "p21",
+          "quote": "The F1-score is used to assess its performance"
+        }
+      ]
+    },
+    {
+      "id": "S2_task",
+      "type": "task",
+      "scope": "instance",
+      "name": "tourism named entity recognition",
+      "description": "S2 的具体任务：从英文旅游文章与帖子中识别三类旅游目的地实体（heritage、natural、purposefully built）。S2 p11 提到的同名任务是 Vijayakrishna & Sobha (2008) 的泰米尔语工作，不是同一对象。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "Our developed tourism named entity recognition (NER) model specifies three different tourist destinations"
+        },
+        {
+          "paragraph_id": "p36",
+          "quote": "We created BERT-based tourism named entity recognition model that highlights tourist destinations in one query search results to address this challenge"
+        }
+      ]
+    },
+    {
+      "id": "S2_model",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-based tourism named entity recognition model",
+      "aliases": [
+        "BERT-based NER model",
+        "tourism named entity recognition (NER) model",
+        "BERT-based NER"
+      ],
+      "description": "S2 训练的模型实例：BERT-base-cased（线性 token 分类层），经超参数调优选出。与 S1 的 BERT-Span 是不同模型，不能合并，也没有在同一数据集上的对比。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "We created BERT-based tourism named entity recognition model that highlights tourist destinations in one query search results to address this challenge"
+        },
+        {
+          "paragraph_id": "p02",
+          "quote": "Our developed tourism named entity recognition (NER) model specifies three different tourist destinations"
+        },
+        {
+          "paragraph_id": "p33",
+          "quote": "comparing our current BERT-based NER model to our previous study"
+        }
+      ]
+    },
+    {
+      "id": "S2_cased",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-base-cased",
+      "description": "S2 最终采用的预训练权重配置。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p20",
+          "quote": "We also used two distinct BERT models, BERT-base-cased and BERT-base-uncased, to test our hypothesis"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "The BERT-base-cased model has a linear layer on top of the output of the hidden states, and this layer functions as a token classification layer"
+        }
+      ]
+    },
+    {
+      "id": "S2_uncased",
+      "type": "method",
+      "scope": "instance",
+      "name": "BERT-base-uncased",
+      "description": "S2 做对照的另一种预训练权重配置。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p20",
+          "quote": "We also used two distinct BERT models, BERT-base-cased and BERT-base-uncased, to test our hypothesis"
+        }
+      ]
+    },
+    {
+      "id": "S2_data",
+      "type": "dataset",
+      "scope": "instance",
+      "name": "various tourism-related community articles and posts",
+      "description": "S2 自建数据：爬取的英文旅游文章（92 篇、183,507 个词元、8,500 句），按 80:20 划分训练/测试集。不是 S1 的康复语料。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "The dataset is taken from various tourism-related community articles and posts"
+        },
+        {
+          "paragraph_id": "p14",
+          "quote": "We collected 183,507 tokens from 92 articles with 8,500 sentences and 17,137 different words"
+        }
+      ]
+    },
+    {
+      "id": "S2_res",
+      "type": "result",
+      "scope": "instance",
+      "name": "average F1-score of 0.80",
+      "description": "S2 模型在测试集上的平均 F1。该数值只属于 S2 的数据与设置，不与 S1 的结果合成结论。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination recommendation system"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "These hyperparameters resulting the best model with average F1-score of 0.80"
+        }
+      ]
+    },
+    {
+      "id": "S2_res_lr",
+      "type": "result",
+      "scope": "instance",
+      "name": "F1-score is degraded to 0.61 and 0.29",
+      "description": "S2 的超参数对照结果：学习率改为 0.0001 / 0.000001 时平均 F1 降到 0.61 / 0.29。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p24",
+          "quote": "We tried 0.0001 and 0.000001 as the other values in terms of learning rates. By doing so, the F1-score is degraded to 0.61 and 0.29, respectively"
+        }
+      ]
+    },
+    {
+      "id": "S2_cited",
+      "type": "result",
+      "scope": "instance",
+      "name": "BiLSTM-CRF-based model (75.25% in F1-score)",
+      "description": "S2 转述其先前工作（Zahra, Hidayatullah & Rani, 2022）的 BiLSTM-CRF 模型结果。该数值不是本论文重新实验得到，标注为 cited。",
+      "attribution": "cited",
+      "evidence": [
+        {
+          "paragraph_id": "p33",
+          "quote": "our BERT-based model is proven to deliver better performance (80% in F1-score) rather than the BiLSTM-CRF-based model (75.25% in F1-score)"
+        }
+      ]
+    },
+    {
+      "id": "S2_rec",
+      "type": "method",
+      "scope": "instance",
+      "name": "travel location recommendation system",
+      "aliases": [
+        "recommendation engine"
+      ],
+      "description": "把 S2 的 NER 模型封装成的 Web 应用：按查询中目的地出现的热度给出推荐。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "The model has been integrated into a travel location recommendation system with an average F1-score of 0.80"
+        },
+        {
+          "paragraph_id": "p13",
+          "quote": "develop a recommendation engine in tourism domain that is based on BERT-based NER"
+        }
+      ]
+    },
+    {
+      "id": "S2_conc",
+      "type": "conclusion",
+      "scope": "instance",
+      "name": "Travelers can get rapid recommendations using this approach based on the popularity of destinations visited in the query context",
+      "description": "S2 的结论：基于 NER 的推荐能按目的地热度给出快速推荐；用户调查的平均兴趣度高于 4（1–5 分制，40 人）。",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "Travelers can get rapid recommendations using this approach based on the popularity of destinations visited in the query context"
+        },
+        {
+          "paragraph_id": "p30",
+          "quote": "The survey was completed by 40 people ranging in age from 17 to 54"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "S2_e_task_of",
+      "from": "S2_task",
+      "to": "S2_ner",
+      "relation": "instance_of",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "Our developed tourism named entity recognition (NER) model specifies three different tourist destinations"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_addr",
+      "from": "S2_model",
+      "to": "S2_task",
+      "relation": "addresses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "We created BERT-based tourism named entity recognition model that highlights tourist destinations in one query search results to address this challenge"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_use_bert",
+      "from": "S2_model",
+      "to": "S2_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p18",
+          "quote": "we used a model that had been pre-trained utilizing BERT to perform the NER task"
+        },
+        {
+          "paragraph_id": "p13",
+          "quote": "develop a recommendation engine in tourism domain that is based on BERT-based NER"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_use_cased",
+      "from": "S2_model",
+      "to": "S2_cased",
+      "relation": "uses",
+      "attribution": "author",
+      "indirect_reason": "p20 的“our hypothesis”与 p24 的最终超参数指的是 S2_model；两处都只以权重名 BERT-base-cased 提到 S2_cased，没有同句写出模型全称，故保留为 indirect 而不升为 direct。",
+      "evidence": [
+        {
+          "paragraph_id": "p20",
+          "quote": "We also used two distinct BERT models, BERT-base-cased and BERT-base-uncased, to test our hypothesis"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "The BERT-base-cased model has a linear layer on top of the output of the hidden states, and this layer functions as a token classification layer"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_eval",
+      "from": "S2_model",
+      "to": "S2_data",
+      "relation": "evaluated_on",
+      "attribution": "author",
+      "conditions": "80:20 train/test split of the crawled English tourism articles",
+      "evidence": [
+        {
+          "paragraph_id": "p02",
+          "quote": "Our developed tourism named entity recognition (NER) model specifies three different tourist destinations: heritage, natural, and purposefully built (man-made or artificial). The dataset is taken from various tourism-related community articles and posts"
+        },
+        {
+          "paragraph_id": "p19",
+          "quote": "We adopted an 80:20 split"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_out_uncased",
+      "from": "S2_cased",
+      "to": "S2_uncased",
+      "relation": "outperforms",
+      "attribution": "author",
+      "conditions": "average F1-score, other hyperparameters frozen at the base values",
+      "evidence": [
+        {
+          "paragraph_id": "p24",
+          "quote": "The BERT-base-cased model has a linear layer on top of the output of the hidden states, and this layer functions as a token classification layer. These hyperparameters resulting the best model with average F1-score of 0.80"
+        },
+        {
+          "paragraph_id": "p24",
+          "quote": "Finally, using the BERT-base-uncased model also slightly reduced the F1-score to 0.78"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_m1",
+      "from": "S2_res",
+      "to": "S2_f1",
+      "relation": "measured_by",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p03",
+          "quote": "The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination recommendation system"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_m2",
+      "from": "S2_res_lr",
+      "to": "S2_f1",
+      "relation": "measured_by",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p24",
+          "quote": "By doing so, the F1-score is degraded to 0.61 and 0.29, respectively"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_out_cited",
+      "from": "S2_model",
+      "to": "S2_cited",
+      "relation": "outperforms",
+      "attribution": "cited",
+      "conditions": "F1-score, compared with the authors' previous BiLSTM-CRF model (Zahra, Hidayatullah & Rani, 2022); figures as reported by S2",
+      "evidence": [
+        {
+          "paragraph_id": "p33",
+          "quote": "comparing our current BERT-based NER model to our previous study and experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022), our BERT-based model is proven to deliver better performance (80% in F1-score) rather than the BiLSTM-CRF-based model (75.25% in F1-score)"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_rec",
+      "from": "S2_rec",
+      "to": "S2_model",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "The model has been integrated into a travel location recommendation system with an average F1-score of 0.80"
+        },
+        {
+          "paragraph_id": "p13",
+          "quote": "develop a recommendation engine in tourism domain that is based on BERT-based NER"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_sup1",
+      "from": "S2_res",
+      "to": "S2_conc",
+      "relation": "supports",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p36",
+          "quote": "The model has been integrated into a travel location recommendation system with an average F1-score of 0.80. Travelers can get rapid recommendations using this approach based on the popularity of destinations visited in the query context"
+        },
+        {
+          "paragraph_id": "p03",
+          "quote": "The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination recommendation system"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_cased_bert",
+      "from": "S2_cased",
+      "to": "S2_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p20",
+          "quote": "training batch size = 4, testing batch size = 2, model = BERT-base-cased"
+        }
+      ]
+    },
+    {
+      "id": "S2_e_uncased_bert",
+      "from": "S2_uncased",
+      "to": "S2_bert",
+      "relation": "uses",
+      "attribution": "author",
+      "evidence": [
+        {
+          "paragraph_id": "p20",
+          "quote": "We also used two distinct BERT models, BERT-base-cased and BERT-base-uncased, to test our hypothesis"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "S2 p11、p33 中属于被引工作的数值（80.44%、75.25%）与本文实验数值（0.80）分开建节点，不合并。"
+  ]
+}
