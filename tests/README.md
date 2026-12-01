@@ -27,6 +27,6 @@ python tests/run_tests.py /tmp/kg    # 指定目录（已存在则在其下继�
 |-|-|
 | `run_tests.py` | 测试驱动 |
 | `make_test_corpus.py` | 由 JATS XML 生成 7 种输入形态 |
-| `jats/PMC10495977.xml`、`jats/PMC10773720.xml` | 两篇公开论文的全文 XML（Europe PMC，CC BY 4.0） |
+| `jats/PMC10495977.xml.txt`、`jats/PMC10773720.xml.txt` | 两篇公开论文的全文 XML（Europe PMC，CC BY 4.0）。后缀加 `.txt` 是因为平台限制 Skill 资源的文件后缀，脚本两种后缀都识别 |
 
 形态 F 里的无文字层 PDF 在运行时临时生成（需要本机装有 PyMuPDF；没有就跳过这一步，其余照常）。

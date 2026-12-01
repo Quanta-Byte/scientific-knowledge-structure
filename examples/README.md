@@ -23,11 +23,10 @@
 | `drafts/queries.json` | 8 个查询：7 个有结果、1 个 `no_result`（示例输入） |
 | `output/build_summary.json` | `check_and_build.py` 的 stdout 摘要（示例输出）：success、0 error、0 warning、38 节点 / 61 边 |
 | `output/graph.md` | 人可读图谱（示例输出），末尾有 Mermaid 关系图 |
-| `output/graph.svg` | 渲染出的预览图（示例输出），跨篇共享的概念带黑框 |
 | `output/validation_report.json`、`output/alignment_report.json` | 校验与对齐记录（示例输出） |
 | `output/nodes.csv`、`output/edges.csv` | 表格版（示例输出） |
 
-`result.json`、`graph.json`、`queries.json`、`graph_preview.png` 体积较大，没有放进本目录；按下述步骤可在几秒内重新生成。
+`result.json`、`graph.json`、`queries.json`、`graph.svg`、`graph_preview.png`、`graph.dot` 体积较大或后缀受限，没有放进本目录；按下述步骤可在几秒内重新生成。
 
 ## 复现（不联网）
 

@@ -1,5 +1,4 @@
-# python tests/run_tests.py <临时目录>  的完整输出（本机 Windows / Python 3.13）
-临时目录: <临时目录>
+临时目录: E:\AI_Workspace\DouBao\玻尔挑战赛-阅读15\本地测试\final9\cases
 PASS  test corpus generated
 PASS  start.py on manifest case: exit 0
 PASS  start.py brief reports two sources

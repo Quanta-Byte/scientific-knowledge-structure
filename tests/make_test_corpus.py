@@ -84,7 +84,8 @@ def main():
     ap.add_argument("--jats", default="jats")
     ap.add_argument("--out", default="cases")
     a = ap.parse_args()
-    files = sorted(os.path.join(a.jats, x) for x in os.listdir(a.jats) if x.endswith(".xml"))
+    # 样例全文以 .xml.txt 存放：赛事平台只接受少数文本后缀作为 Skill 资源，.xml 不在其中可确认的范围
+    files = sorted(os.path.join(a.jats, x) for x in os.listdir(a.jats) if x.endswith(".xml") or x.endswith(".xml.txt"))
     papers = []
     for f in files:
         meta, paras = parse(f)
