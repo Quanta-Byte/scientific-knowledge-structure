@@ -35,7 +35,7 @@
 ### 第 1 步 `start.py`
 
 ```
-python scripts/start.py [--input /input] [--work /app/work] [--out /app/output] [--max-outline 80]
+python scripts/start.py [--input /input] [--work /app/work] [--out /app/output] [--max-outline 50]
 ```
 
 输出一份 JSON 简报（stdout），同时在工作目录生成索引。简报字段：
@@ -134,7 +134,7 @@ python scripts/check_and_build.py --base-graph /app/output/graph.json --out /app
 ## 8. 自查方法
 
 1. `check_and_build.py` 摘要里 `errors == 0`，`warnings` 逐条看过（`validation_report.json`）。
-2. `result.json` 含 `case_id`，且 `contract_fields` 覆盖 `output_contract` 的全部字段。
+2. `result.json` 含 `case_id`，且 `contract_field_names` 列出的每个契约字段都在顶层且不为 `null`。
 3. 每个节点至少一条证据、每条边的证据来自两端共有的那篇论文；`graph.md` 里点开几条短引核对。
 4. 每个跨篇合并都有 `basis_type` + `reason`；同名但未合并的都在 `alignment_report.json` 的 `not_merged` 里有理由。
 5. 查询 `status` 为 `answered` 的都有非空结果，`no_result` / `cannot_determine` 的都有 `reason`。

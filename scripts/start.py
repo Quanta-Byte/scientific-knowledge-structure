@@ -4,7 +4,7 @@
 
 用法:
   python3 start.py                      # 用默认路径 /input、/app/work、/app/output
-  python3 start.py --input /input --work /app/work --out /app/output [--max-outline 80]
+  python3 start.py --input /input --work /app/work --out /app/output [--max-outline N]
 
 简报内容（一次调用拿全，省得再逐个探查）:
   case_id、输出契约字段、task.md 里与本题相关的句子、每篇论文的来源/元数据/段落数、索引异常、
@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--input", default=DEFAULTS["input"])
     ap.add_argument("--work", default=DEFAULTS["work"])
     ap.add_argument("--out", default=DEFAULTS["out"])
-    ap.add_argument("--max-outline", type=int, default=80, help="每篇最多列出多少段（0=不列）")
+    ap.add_argument("--max-outline", type=int, default=50, help="每篇最多列出多少段（0=不列；默认 50，控制简报体积）")
     ap.add_argument("--case", default=None, help="case.json 路径（默认 <input>/case.json）")
     a = ap.parse_args()
 
@@ -114,7 +114,7 @@ def main():
                 continue
             counts[lab] = counts.get(lab, 0) + 1
             outline.append("[%s|%s]%s (%d字) %s" % (lab, r["paragraph_id"], (" § " + r["section"]) if r.get("section") else "",
-                                                   len(r["text"]), r["text"][:84].replace("\n", " ")))
+                                                   len(r["text"]), r["text"][:60].replace("\n", " ")))
         brief["outline"] = outline
         brief["outline_total"] = len(rows)
     brief["files_in_work"] = sorted(os.listdir(work))

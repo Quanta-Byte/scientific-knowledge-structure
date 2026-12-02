@@ -19,23 +19,32 @@ description: 从一篇或多篇论文正文构建带原文证据的文献知识�
 
 `examples/` 里的草稿和输出来自两篇公开的演示论文，只用来说明格式与流程；评测案例的内容不同，其中的节点 id、引文、查询一律不能照搬。
 
-## 流程（约 10–14 次工具调用；预算 64 次请求 / 900 秒）
+## 流程（约 10–14 次工具调用，全程不超过 20 次；预算 64 次请求 / 900 秒 / 单次响应 16384 token）
+
+**省着用预算**：每次工具调用的输出都算进上下文，`--show` 一次不超过 6 段；每次写文件不超过约 6KB（约 2000 token）；
+不通读 `references/`，只在报错时按错误码查 `schema.md` 的对照表。
 
 1. **启动**：`python3 <skill>/scripts/start.py`
    一次拿到：`case_id`、输出契约字段、task.md 的相关句子、每篇论文的来源与段落数、索引异常、跨篇同名候选、段落清单。
    它已经建好 `work/paragraphs.jsonl` 与 `corpus_<S?>.md`，并先落了一份诚实的 partial `result.json`。
    退出码 3 = 输入里抽不到正文 → 见「异常处理」。
+   **脚本本身报错跑不起来时**（解释器缺失、ImportError 等）：把报错原文记下来，按 `references/schema.md` 的 `result.json` 结构
+   **手写一份最小的** `/app/output/result.json`（`case_id`、`status: "cannot_determine"`、`status_reason` 写明脚本报错，
+   其余契约字段给空值），再靠直接阅读材料尽量补 `graph` 的内容。任何时候 `/app/output/result.json` 都必须存在且是合法 JSON。
 2. **定范围**：读简报里的 `task_md.focus_sentences` 与 `output_contract`。task.md 若点名了实体类型、关系类型或要回答的问题，
    草稿和 `queries.json` 必须覆盖它们；没点名的按下文默认词表。
 3. **读原文**（每篇 1–2 次）：`grep_corpus.py --show p01 p02 p03 p04 --source S1`（摘要四段），再用 `--pattern "regex"` 定位方法、数据集、结果、结论所在段落并 `--show` 全文。
    证据只能从这些输出里**逐字复制**。公式被线性化时用 `--raw S2:p12` 看原始 `<p>` 再引用。
 4. **逐篇写草稿**：每篇一个 `work/graph_part_S1.json`、`work/graph_part_S2.json`（节点 + 边，格式见下）。
-   单次输出有长度上限，所以按篇分开写；一篇节点很多（>40）时再拆成 `graph_part_S1a.json` / `graph_part_S1b.json`，脚本会按文件名顺序合并。
+   单次输出有长度上限，所以按篇分开写；每篇超过约 15 个节点时拆成 `graph_part_S1a.json` / `graph_part_S1b.json`（每个文件不超过约 6KB），
+   脚本会按文件名顺序合并。每篇 10–25 个节点、每个节点 1 条短引文（不超过 25 词）即可，不求全。
    先写完一篇就跑一次第 6 步，早落盘、早纠错。
 5. **写边界与查询**：`work/graph_part_S0_boundaries.json`（`not_merged` / `not_reported` / `conflicts` / `uncertainties`）和
    `work/queries.json`（至少 3 个查询，其中至少 1 个跨篇）。
 6. **校验并构建**：`python3 <skill>/scripts/check_and_build.py`
-   退出码 0 = 无 error；2 = 有 error，按 stdout 的 `issues` 或 `validation_report.json` 逐条改草稿后重跑（一般 1–2 轮）。
+   退出码 0 = 无 error；2 = 有 error，按 stdout 的 `issues` 或 `validation_report.json` 逐条改草稿后重跑。
+   **最多改 2 轮**：第 2 轮后仍有 error，就直接删掉报错的节点或边再构建（被删的写进 `not_reported`），不要反复重试；
+   此时 `status` 如实为 `partial` 也是合格的结果。
 7. **收尾自查**：`result.json` 顶层是否有全部契约字段且不为 `null`、`case_id` 是否正确、`status` 是否诚实
    （`success` 无 error；`partial` 有未通过项或覆盖不全；`cannot_determine` 做不了）；`graph_preview.png` 与 `graph.svg` 是否已生成。若简报的 `need_contract_extra` 非空，
    写 `work/contract_extra.json`（字段名 → 内容，可写 `{"$file": "相对 work 的路径"}`）后再跑一次第 6 步。

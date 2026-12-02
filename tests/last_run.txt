@@ -1,4 +1,4 @@
-临时目录: E:\AI_Workspace\DouBao\玻尔挑战赛-阅读15\本地测试\final9\cases
+临时目录: E:\AI_Workspace\DouBao\玻尔挑战赛-阅读15\本地测试\final11\cases
 PASS  test corpus generated
 PASS  start.py on manifest case: exit 0
 PASS  start.py brief reports two sources
@@ -10,6 +10,7 @@ PASS  positive example: status success
 PASS  positive example: no errors
 PASS  positive example: graph size
 PASS  positive example: result.json carries case_id and all contract fields
+PASS  positive example: result.json has no duplicated graph and stays small
 PASS  output file written: result.json
 PASS  output file written: graph.json
 PASS  output file written: graph.md

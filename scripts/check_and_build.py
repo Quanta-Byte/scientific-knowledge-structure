@@ -1252,7 +1252,7 @@ def main():
               "uncertainties": {"not_reported": drafts["not_reported"], "conflicts": drafts["conflicts"],
                                 "uncertainties": drafts["uncertainties"]},
               "validation": validation, "changes": changes, "files": out_files,
-              "graph": {"nodes": result["nodes"], "edges": edges, "queries": queries, "alignment": alignment, "statistics": stats}}
+              "graph": {"nodes": result["nodes"], "edges": edges, "statistics": stats}}   # queries / alignment 是独立的契约字段，不再塞进 graph 重复一遍
     contract_fields = {k: values[v] for k, v in mapped.items() if v in values}
     extra_p = os.path.join(a.work, "contract_extra.json")   # 契约要求特定形态时，由作者按字段名给出值，优先于自动映射
     if os.path.exists(extra_p):
@@ -1268,12 +1268,24 @@ def main():
             add_issue(issues, "warning", "W_CONTRACT_EXTRA", "contract_extra.json 读取失败: %s" % e)
     for name in contract_field_names(case):                   # 未映射也未提供的契约字段显式留空，便于发现
         contract_fields.setdefault(name, None)
-    result.update({"contract_fields": contract_fields, "unmapped_contract_fields": unmapped})
-    for name, val in contract_fields.items():                  # 契约字段同时按原名出现在顶层，便于按顶层键名检查
+    # 契约字段按原名在顶层各出现一次，不再另存一份 contract_fields 副本（否则节点、边、查询各重复三遍，
+    # 小案例的 result.json 就超过 600KB）。nodes / edges 若已由某个契约字段（如 graph）整体带入，顶层不再重复。
+    for name, val in contract_fields.items():
         if name not in result or result[name] is None:
             result[name] = val
-    result["contract_fields"] = contract_fields
-    write_json(os.path.join(a.out, "result.json"), result)
+    carries_graph = any(isinstance(v, dict) and "nodes" in v and "edges" in v for v in contract_fields.values())
+
+    def _out(v):                                   # 只用于写 result.json：查询里的结果子图改为 id 列表，完整对象仍在 queries.json / graph.md
+        if v is queries:
+            return [dict(q, nodes=[n.get("id") for n in q.get("nodes") or []], edges=[e.get("id") for e in q.get("edges") or []]) for q in v]
+        if isinstance(v, dict):
+            return {k: _out(x) for k, x in v.items()}
+        return v
+    out_result = {k: _out(v) for k, v in result.items() if not (carries_graph and k in ("nodes", "edges"))}
+    out_result.update({"contract_field_names": sorted(contract_fields), "unmapped_contract_fields": unmapped,
+                       "result_notes": "契约字段按原名放在顶层；queries[].nodes / edges 为结果子图的 id 列表，"
+                                       "完整子图对象与证据见 queries.json，全部节点与边见 graph 字段及 graph.json"})
+    write_json(os.path.join(a.out, "result.json"), out_result)
     if not a.no_md:
         write_graph_md(os.path.join(a.out, "graph.md"), result, graph, lab)
     log_step(a.work, "check_and_build", "graph built", nodes=len(nodes), edges=len(edges), errors=len(errors),

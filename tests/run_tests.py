@@ -63,6 +63,10 @@ def main():
     p = subprocess.run([PY, os.path.join(HERE, "make_test_corpus.py"), "--jats", os.path.join(HERE, "jats"), "--out", cases],
                        capture_output=True, text=True, encoding="utf-8", env=ENV)
     expect("test corpus generated", p.returncode == 0 and os.path.isdir(os.path.join(cases, "A_manifest_split")), p.stderr[-300:])
+    try:                                     # 形态 F 的扫描版 PDF 需要 PyMuPDF 才能生成；没装时该用例跳过而不是误报失败
+        SCAN_PDF = (json.loads(p.stdout[p.stdout.index("{"):]).get("scanned_pdf") or {}).get("status")
+    except ValueError:
+        SCAN_PDF = "unknown"
     A = os.path.join(cases, "A_manifest_split")
 
     # ---------------------------------------------------------------- 1. 正常示例：examples/drafts → success
@@ -82,9 +86,15 @@ def main():
     expect("positive example: no errors", d.get("errors") == 0, d.get("issues"))
     expect("positive example: graph size", d.get("nodes", 0) >= 30 and d.get("edges", 0) >= 50, (d.get("nodes"), d.get("edges")))
     res = rjson(os.path.join(out, "result.json"))
+    names = res.get("contract_field_names") or []
     expect("positive example: result.json carries case_id and all contract fields",
-           res.get("case_id") == "local-example-A" and res.get("contract_fields") and not res.get("unmapped_contract_fields"),
-           (res.get("case_id"), sorted(res.get("contract_fields") or {}), res.get("unmapped_contract_fields")))
+           res.get("case_id") == "local-example-A" and names and not res.get("unmapped_contract_fields")
+           and all(res.get(n) is not None for n in names) and "contract_fields" not in res,
+           (res.get("case_id"), names, res.get("unmapped_contract_fields")))
+    expect("positive example: result.json has no duplicated graph and stays small",
+           "nodes" not in res and res["graph"]["nodes"] and all(isinstance(x, str) for q in res["queries"] for x in q["nodes"])
+           and os.path.getsize(os.path.join(out, "result.json")) < 200 * 1024,
+           (os.path.getsize(os.path.join(out, "result.json")), "nodes" in res))
     for fn in ("result.json", "graph.json", "graph.md", "graph.dot", "nodes.csv", "edges.csv", "queries.json",
                "alignment_report.json", "validation_report.json"):
         expect("output file written: " + fn, os.path.exists(os.path.join(out, fn)))
@@ -247,9 +257,12 @@ def main():
     rc, d = run("build_index.py", "--input", os.path.join(cases, "E_doi_keyed_runs"), "--work", os.path.join(T, "w_E"), "--out", os.path.join(T, "out_E"))
     expect("variant E (DOI-keyed JSON, text in runs arrays): two sources with DOI and title",
            rc == 0 and len(d.get("sources") or []) == 2 and all(s.get("doi") and s.get("title") and s["paragraphs"] >= 40 for s in d["sources"]), d)
-    rc, d = run("build_index.py", "--input", os.path.join(cases, "F_text_and_scanned_pdf"), "--work", os.path.join(T, "w_F"), "--out", os.path.join(T, "out_F"))
-    expect("variant F (plain text + scanned PDF): two text sources, PDF reported unparsed",
-           rc == 0 and len(d.get("sources") or []) == 2 and any("secondary-scan.pdf" in x for x in d.get("anomalies") or []), d)
+    if SCAN_PDF == "written":
+        rc, d = run("build_index.py", "--input", os.path.join(cases, "F_text_and_scanned_pdf"), "--work", os.path.join(T, "w_F"), "--out", os.path.join(T, "out_F"))
+        expect("variant F (plain text + scanned PDF): two text sources, PDF reported unparsed",
+               rc == 0 and len(d.get("sources") or []) == 2 and any("secondary-scan.pdf" in x for x in d.get("anomalies") or []), d)
+    else:
+        print("SKIP  variant F (scanned PDF): PyMuPDF not installed here (%s)" % SCAN_PDF)
     rc, d = run("build_index.py", "--input", os.path.join(cases, "G_namespace_xml"), "--work", os.path.join(T, "w_G"), "--out", os.path.join(T, "out_G"))
     expect("variant G (namespaced publisher XML only): two sources, DOI/title/authors filled",
            rc == 0 and len(d.get("sources") or []) == 2 and all(s.get("doi") and s.get("title") for s in d["sources"]), d)

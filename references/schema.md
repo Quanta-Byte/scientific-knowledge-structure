@@ -132,7 +132,7 @@ alignment / evidence / uncertainties / validation / files 等）。简报里 `ne
 
 | 文件 | 内容 |
 |-|-|
-| `result.json` | 主结果：`case_id`、`status` / `status_reason`、`nodes`、`edges`、`queries`、`alignment`、`evidence`、`uncertainties`、`validation`、`change_records`、`contract_fields` |
+| `result.json` | 主结果：`case_id`、`status` / `status_reason`、契约字段按原名各放一份（如 `graph`、`queries`、`alignment`、`evidence`、`uncertainties`）、`graph_summary`、`validation`、`change_records`、`contract_field_names`、`unmapped_contract_fields`。其中 `queries[].nodes` / `edges` 是结果子图的 id 列表，完整对象在 `queries.json` |
 | `graph.json` | 图谱本体：来源、实体与关系类型定义、节点、边、合并与不合并记录、同名冲突、统计 |
 | `graph.md` | 人可读版：按论文分组的节点与原文短引、按关系分组的边与条件、查询结果、边界记录、校验计数、Mermaid 关系图 |
 | `graph.dot` | Graphviz DOT，可直接渲染 |
