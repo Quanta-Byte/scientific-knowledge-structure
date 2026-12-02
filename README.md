@@ -7,7 +7,14 @@
 - 查询由脚本在图谱上执行，给出结果子图与证据；查不到就如实写 `no_result` / `cannot_determine`；
 - 新论文加入时可增量更新：既有节点与编号保留，新增、并入、冲突分别记录。
 
-仅依赖 Python 3.8+ 标准库。版本 1.0.0（schema `literature-knowledge-graph/v1`）。
+仅依赖 Python 3.8+ 标准库。版本 1.1.0（schema `literature-knowledge-graph/v1`）。
+
+## 更新记录
+
+| 版本 | 改动 |
+|-|-|
+| 1.1.0 | 新增 `task_requirements` 与 `coverage`：对照题面点名的实体类型、关系类型、查询数量与跨篇查询逐项报告覆盖情况；节点数量目标提高到每篇 12–30 个；`result.json` 去掉重复的图谱副本（体积约为原来的四分之一） |
+| 1.0.0 | 首个版本：索引、草稿核验、图谱构建、8 类查询、跨篇对齐与增量更新 |
 
 > `examples/` 里的草稿和输出来自两篇公开的演示论文，只是示例，不是评测案例的答案。
 
@@ -67,6 +74,21 @@ python scripts/check_and_build.py       # 退出码 0 = 无 error；2 = 按 vali
 | 脚本耗时 | 两篇约 120 段：建索引 + 简报 < 1 s，校验与构建 < 1 s（Windows，Python 3.13） |
 
 未验证的部分：评测固定案例的实际表现；PDF 路径只在无文字层的扫描件上测过“如实报告无法解析”，带文字层 PDF 的分段质量未系统评估。
+
+## 与不加载 Skill 的基础 Agent 相比
+
+本仓库没有运行过基础 Agent 的对照实验，下表只说明本 Skill **强制**了哪些基础 Agent 通常不会自发做到的事，以及评审如何从输出里核验，不是实测的增益数字。
+
+| 基础 Agent 常见做法 | 本 Skill 的约束 | 在哪里核验 |
+|-|-|-|
+| 凭记忆或常识概括论文内容，引文是改写的 | 引文必须在指定段落里逐字出现，否则节点/边不进图谱 | `validation_report.json` 的 `quote_verbatim_in_paragraph`；`result.json` 的 `evidence.evidence_verified_verbatim` |
+| 把两篇都提到的术语当成同一对象，直接合并 | 只有 concept 可跨篇合并且必须写依据；同名不合并的必须写理由 | `alignment_report.json` 的 `merges`（带 `merge_basis`）与 `not_merged` |
+| 在两篇的结果之间直接下结论“谁更好” | 边的证据必须出自两端节点共有的那篇论文；跨篇比较只能走共享概念 | `graph.json` 中每条边的 `evidence[].source_id`；`compare` 类查询的 `status` |
+| 查询用自然语言现写答案 | 查询由脚本在图谱上执行，答案里的数值只能来自结果子图的证据 | `queries.json` 中每条查询的 `nodes` / `edges` / `evidence` |
+| 题面点名的类型漏抽而不自知 | 对照 `task_requirements` 输出 `coverage`，缺口要么补上，要么写进 `not_reported` | `result.json` 的 `coverage`；校验警告 `W_COVERAGE` |
+| 新论文加入后重新建图，旧编号丢失 | `--base-graph` 保留既有节点与编号，新增、并入、冲突分别记录 | `update_report.json` |
+
+复现方法：`python tests/run_tests.py` 会在临时目录用 `tests/jats/` 的两篇公开论文完整走一遍，输出与上表各文件对应。
 
 ## 适用范围与限制
 

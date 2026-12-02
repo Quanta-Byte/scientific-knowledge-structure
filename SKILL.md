@@ -32,21 +32,24 @@ description: 从一篇或多篇论文正文构建带原文证据的文献知识�
    **手写一份最小的** `/app/output/result.json`（`case_id`、`status: "cannot_determine"`、`status_reason` 写明脚本报错，
    其余契约字段给空值），再靠直接阅读材料尽量补 `graph` 的内容。任何时候 `/app/output/result.json` 都必须存在且是合法 JSON。
 2. **定范围**：读简报里的 `task_md.focus_sentences` 与 `output_contract`。task.md 若点名了实体类型、关系类型或要回答的问题，
-   草稿和 `queries.json` 必须覆盖它们；没点名的按下文默认词表。
+   草稿和 `queries.json` 必须覆盖它们；没点名的按下文默认词表。把点名项抄进边界文件的 `task_requirements`
+   （`node_types` / `relations` / `min_queries` / `cross_source_query`），第 6 步输出的 `coverage` 会逐项报告是否覆盖。
 3. **读原文**（每篇 1–2 次）：`grep_corpus.py --show p01 p02 p03 p04 --source S1`（摘要四段），再用 `--pattern "regex"` 定位方法、数据集、结果、结论所在段落并 `--show` 全文。
    证据只能从这些输出里**逐字复制**。公式被线性化时用 `--raw S2:p12` 看原始 `<p>` 再引用。
 4. **逐篇写草稿**：每篇一个 `work/graph_part_S1.json`、`work/graph_part_S2.json`（节点 + 边，格式见下）。
    单次输出有长度上限，所以按篇分开写；每篇超过约 15 个节点时拆成 `graph_part_S1a.json` / `graph_part_S1b.json`（每个文件不超过约 6KB），
-   脚本会按文件名顺序合并。每篇 10–25 个节点、每个节点 1 条短引文（不超过 25 词）即可，不求全。
+   脚本会按文件名顺序合并。每篇 12–30 个节点，题面点名的每类实体在提到它的论文里至少 1 个；每个节点 1 条短引文（不超过 25 词），
+   把篇幅留给覆盖面而不是长描述。
    先写完一篇就跑一次第 6 步，早落盘、早纠错。
-5. **写边界与查询**：`work/graph_part_S0_boundaries.json`（`not_merged` / `not_reported` / `conflicts` / `uncertainties`）和
+5. **写边界与查询**：`work/graph_part_S0_boundaries.json`（`not_merged` / `not_reported` / `conflicts` / `uncertainties` / `task_requirements`）和
    `work/queries.json`（至少 3 个查询，其中至少 1 个跨篇）。
 6. **校验并构建**：`python3 <skill>/scripts/check_and_build.py`
    退出码 0 = 无 error；2 = 有 error，按 stdout 的 `issues` 或 `validation_report.json` 逐条改草稿后重跑。
    **最多改 2 轮**：第 2 轮后仍有 error，就直接删掉报错的节点或边再构建（被删的写进 `not_reported`），不要反复重试；
    此时 `status` 如实为 `partial` 也是合格的结果。
 7. **收尾自查**：`result.json` 顶层是否有全部契约字段且不为 `null`、`case_id` 是否正确、`status` 是否诚实
-   （`success` 无 error；`partial` 有未通过项或覆盖不全；`cannot_determine` 做不了）；`graph_preview.png` 与 `graph.svg` 是否已生成。若简报的 `need_contract_extra` 非空，
+   （`success` 无 error；`partial` 有未通过项或覆盖不全；`cannot_determine` 做不了）；`coverage` 里是否还有 `missing`
+   （有就补节点/边，或写进 `not_reported` 说明论文里没有）；`graph_preview.png` 与 `graph.svg` 是否已生成。若简报的 `need_contract_extra` 非空，
    写 `work/contract_extra.json`（字段名 → 内容，可写 `{"$file": "相对 work 的路径"}`）后再跑一次第 6 步。
 
 ## 草稿格式（最小模板）

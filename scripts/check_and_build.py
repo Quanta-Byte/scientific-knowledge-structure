@@ -90,6 +90,7 @@ def load_drafts(paths, issues):
     """合并多份草稿：列表字段拼接；source_id / paragraph_id 作为该份草稿内证据的默认值随节点带走。"""
     merged = {k: [] for k in LIST_KEYS}
     merged["relation_extensions"] = {}
+    merged["task_requirements"] = {}
     for p in paths:
         try:
             d = read_json(p)
@@ -114,6 +115,9 @@ def load_drafts(paths, issues):
         ext = d.get("relation_extensions")
         if isinstance(ext, dict):
             merged["relation_extensions"].update(ext)
+        tr = d.get("task_requirements")                       # 题面点名的实体类型 / 关系类型 / 查询要求，用于覆盖度自查
+        if isinstance(tr, dict):
+            merged["task_requirements"].update(tr)
     return merged
 
 
@@ -979,6 +983,39 @@ def q_mmd(s):
 
 
 # ------------------------------------------------------------------ 主流程
+def check_coverage(req, nodes, edges, queries, not_reported, issues):
+    """对照 task_requirements（题面点名的实体类型、关系类型、查询数量/跨篇查询）统计覆盖情况。
+    缺口若已在 not_reported 里说明（论文里确实没有），记为 not_in_material；否则给出 W_COVERAGE 警告。"""
+    if not isinstance(req, dict) or not req:
+        return None
+    have_t = {n["type"] for n in nodes.values()}                # 含脚本按语料清单生成的论文、作者节点
+    have_r = {e["relation"] for e in edges if not e.get("auto")}
+    explained = " ".join(json.dumps(x, ensure_ascii=False) for x in not_reported or [])
+    cov = {"required_node_types": [], "required_relations": [], "min_queries": req.get("min_queries"),
+           "cross_source_query_required": bool(req.get("cross_source_query"))}
+
+    def _one(kind, name):
+        if name in explained:
+            return {"item": name, "status": "not_in_material"}
+        add_issue(issues, "warning", "W_COVERAGE", "题面要求的%s「%s」在图谱里没有覆盖：论文里确有就补节点/边，确无就写进 not_reported 并说明" % (kind, name), "coverage")
+        return {"item": name, "status": "missing"}
+    for t in req.get("node_types") or []:
+        cov["required_node_types"].append({"item": t, "status": "covered"} if t in have_t else _one("实体类型", t))
+    for r in req.get("relations") or []:
+        cov["required_relations"].append({"item": r, "status": "covered"} if r in have_r else _one("关系类型", r))
+    if req.get("min_queries"):
+        ok = len(queries) >= int(req["min_queries"])
+        cov["min_queries_status"] = "covered" if ok else "missing"
+        if not ok:
+            add_issue(issues, "warning", "W_COVERAGE", "题面要求至少 %s 个查询，实际 %d 个" % (req["min_queries"], len(queries)), "coverage")
+    if req.get("cross_source_query"):
+        ok = any(q.get("type") in ("shared_across_sources", "compare") for q in queries)
+        cov["cross_source_query_status"] = "covered" if ok else "missing"
+        if not ok:
+            add_issue(issues, "warning", "W_COVERAGE", "题面要求跨篇查询：至少写一个 shared_across_sources 或 compare 类型的查询", "coverage")
+    return cov
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=DEFAULTS["work"], help="默认 /app/work")
@@ -1089,6 +1126,7 @@ def main():
         add_issue(issues, "error", "E_NO_NODES", "草稿里没有任何通过校验的实体节点")
     if len(queries) < 3 and n_nodes:
         add_issue(issues, "warning", "W_FEW_QUERIES", "只有 %d 个查询；题目要求至少 3 个实际执行的查询" % len(queries))
+    coverage = check_coverage(drafts.get("task_requirements"), nodes, edges, queries, drafts["not_reported"], issues)
 
     errors = [i for i in issues if i["level"] == "error"]
     warnings = [i for i in issues if i["level"] == "warning"]
@@ -1244,6 +1282,8 @@ def main():
               "sources": [{"source_id": s["source_id"], "label": s.get("label"), "title": s.get("title"), "doi": s.get("doi")}
                           for s in sources_meta],
               "change_records": changes, "draft_files": [os.path.basename(p) for p in paths]}
+    if coverage:
+        result["coverage"] = coverage
     if update_report:
         result["update_report"] = update_report
     mapped, unmapped = map_contract(case)
@@ -1298,6 +1338,8 @@ def main():
            "queries": [{"id": q["id"], "type": q["type"], "status": q["status"], "nodes": len(q["nodes"]), "edges": len(q["edges"])}
                        for q in queries],
            "errors": len(errors), "warnings": len(warnings), "contract_fields_unmapped": unmapped,
+           "coverage": ({k: ["%s:%s" % (x["item"], x["status"]) for x in v] for k, v in coverage.items() if isinstance(v, list)}
+                        if coverage else None),
            "unresolved_collisions": sum(1 for c in collisions if c["disposition"].startswith("unresolved")),
            "issues": [dict(level=i["level"], code=i["code"], ref=i["ref"], message=short(i["message"], 150)) for i in errors + warnings][:40],
            "outputs": sorted(out_files)}

@@ -57,8 +57,15 @@
     "S1：BERT-Span 及两个基线的绝对 F1 / 精确率 / 召回率数值只在 Figure 3、Table 2、Table 3 中给出，正文段落没有数值；材料不含图像与表格数据，图谱未记录也未推断这些数值。",
     "S1：正文未报告各实体类别的具体 F1 数值（Table 3），只给出定性描述；图谱未补全。",
     "S2：Table 5 中各样本城市的用户兴趣分未在正文逐项给出，正文只给出平均兴趣度高于 4（1–5 分制）。",
-    "两篇均未报告随机种子或重复实验次数，图谱不评价结果的统计稳定性。"
+    "两篇均未报告随机种子或重复实验次数，图谱不评价结果的统计稳定性。",
+    "两篇都不涉及新的材料（material）类实体，图谱中没有 material 节点。"
   ],
+  "task_requirements": {
+    "node_types": ["researcher", "method", "task", "metric", "dataset", "result", "conclusion", "material"],
+    "relations": ["uses", "evaluated_on", "measured_by", "outperforms", "supports"],
+    "min_queries": 3,
+    "cross_source_query": true
+  },
   "conflicts": [],
   "uncertainties": [
     "评测协议不同：S1 用 5 折交叉验证，S2 用 80:20 划分且超参数在测试集上调优（S2 p20）。两篇的 F1 数值不具备可比性，跨篇只能比较“用了什么方法”，不能比较“效果谁更好”。",

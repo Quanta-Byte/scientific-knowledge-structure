@@ -1,15 +1,13 @@
 # 文献知识图谱：local-example-A
 
-> 示例输出：由两篇公开演示论文的示例草稿生成，只用于说明格式与流程；不是评测案例的输入、答案或正式结果。
-
 > 状态：**success** — 全部节点/边的证据逐字命中，关系两端类型与来源合规，同名冲突均已处置
 
 > 由 check_and_build.py 从 graph.json 自动生成；每条节点/边后的 [S?:段落ID] 可回到 corpus 原文逐字核对。段落 ID 是材料自带标识，不是 PDF 页码。
 
 ## 来源
 
-- **S1** `PMC10495977`：A BERT-Span model for Chinese named entity recognition in rehabilitation medicine（DOI 10.7717/peerj-cs.1535；作者 Jinhong Zhong; Zhanxiang Xuan; Kang Wang; Zhou Cheng；许可证 —；65 段）
-- **S2** `PMC10773720`：BERT-based tourism named entity recognition: making use of social media for travel recommendations（DOI 10.7717/peerj-cs.1731；作者 Dhomas Hatta Fudholi; Annisa Zahra; Septia Rani; Sheila Nurul Huda; Irving Vitra Paputungan; Zainudin Zukhri; Kaize Shi；许可证 —；54 段）
+- **S1** `PMC10495977.xml`：A BERT-Span model for Chinese named entity recognition in rehabilitation medicine（DOI 10.7717/peerj-cs.1535；作者 Jinhong Zhong; Zhanxiang Xuan; Kang Wang; Zhou Cheng；许可证 —；65 段）
+- **S2** `PMC10773720.xml`：BERT-based tourism named entity recognition: making use of social media for travel recommendations（DOI 10.7717/peerj-cs.1731；作者 Dhomas Hatta Fudholi; Annisa Zahra; Septia Rani; Sheila Nurul Huda; Irving Vitra Paputungan; Zainudin Zukhri; Kaize Shi；许可证 —；54 段）
 
 ## 概览
 
@@ -22,7 +20,7 @@
 
 ### S1 A BERT-Span model for Chinese named entity recognition in rehabilitation medicin
 
-- paper/instance **A BERT-Span model for Chinese named entity recognition in rehabilitation medicine**（又称 10.7717/peerj-cs.1535、PMC10495977） `P_S1`
+- paper/instance **A BERT-Span model for Chinese named entity recognition in rehabilitation medicine**（又称 10.7717/peerj-cs.1535、PMC10495977.xml） `P_S1`
   - [S1:manifest]「A BERT-Span model for Chinese named entity recognition in rehabilitation medicine」
 - researcher/instance **Jinhong Zhong** `R_S1_1`
   - [S1:manifest]「Jinhong Zhong」
@@ -89,7 +87,7 @@
 
 ### S2 BERT-based tourism named entity recognition: making use of social media for trav
 
-- paper/instance **BERT-based tourism named entity recognition: making use of social media for travel recommendations**（又称 10.7717/peerj-cs.1731、PMC10773720） `P_S2`
+- paper/instance **BERT-based tourism named entity recognition: making use of social media for travel recommendations**（又称 10.7717/peerj-cs.1731、PMC10773720.xml） `P_S2`
   - [S2:manifest]「BERT-based tourism named entity recognition: making use of social media for travel recommendations」
 - researcher/instance **Dhomas Hatta Fudholi** `R_S2_1`
   - [S2:manifest]「Dhomas Hatta Fudholi」
@@ -267,10 +265,10 @@
 
 ## 对齐处置
 
-- **合并** `S2_ner` 并入 `S1_ner`（same_definition；依据：两篇对同一任务的界定一致：S1 p06“automatically extracting predefined entities”，S2 p08“assigns labels (classes) or semantic categories to words or phrases”。合并的是任务概念，不表示两篇的任务设定（语言、领域、实体类别）相同。；来源 ['PMC10495977', 'PMC10773720']）
-- **合并** `S2_bert` 并入 `S1_bert`（same_identifier；依据：两篇都把 BERT 归于同一出处：S1 p13 与 S2 p18 均写“Devlin et al. (2018)”，S2 p09 与 S1 p43 对缩写的展开一致。合并的仅是方法概念，不涉及任一篇训练出的模型实例。；来源 ['PMC10495977', 'PMC10773720']）
-- **合并** `S2_crf` 并入 `S1_crf`（same_definition；依据：两篇指的是同一种序列标注架构（BiLSTM 编码 + CRF 解码）：S1 p44 以此作基线，S2 p33 指作者先前用该架构训练的模型。只合并架构概念；S1 训练的 BERT-BiLSTM-CRF 与 S2 先前工作的模型是两个实例，不合并。；来源 ['PMC10495977', 'PMC10773720']）
-- **合并** `S2_f1` 并入 `S1_f1`（same_definition；依据：指标定义相同：S2 p21 写明 F1-score 是 precision 与 recall 的调和平均，S1 p38/p44 以同一名称报告 NER 结果。合并的是指标定义；两篇的 F1 数值来自不同数据集与评测协议，不能相互比较。；来源 ['PMC10495977', 'PMC10773720']）
+- **合并** `S2_ner` 并入 `S1_ner`（same_definition；依据：两篇对同一任务的界定一致：S1 p06“automatically extracting predefined entities”，S2 p08“assigns labels (classes) or semantic categories to words or phrases”。合并的是任务概念，不表示两篇的任务设定（语言、领域、实体类别）相同。；来源 ['PMC10495977.xml', 'PMC10773720.xml']）
+- **合并** `S2_bert` 并入 `S1_bert`（same_identifier；依据：两篇都把 BERT 归于同一出处：S1 p13 与 S2 p18 均写“Devlin et al. (2018)”，S2 p09 与 S1 p43 对缩写的展开一致。合并的仅是方法概念，不涉及任一篇训练出的模型实例。；来源 ['PMC10495977.xml', 'PMC10773720.xml']）
+- **合并** `S2_crf` 并入 `S1_crf`（same_definition；依据：两篇指的是同一种序列标注架构（BiLSTM 编码 + CRF 解码）：S1 p44 以此作基线，S2 p33 指作者先前用该架构训练的模型。只合并架构概念；S1 训练的 BERT-BiLSTM-CRF 与 S2 先前工作的模型是两个实例，不合并。；来源 ['PMC10495977.xml', 'PMC10773720.xml']）
+- **合并** `S2_f1` 并入 `S1_f1`（same_definition；依据：指标定义相同：S2 p21 写明 F1-score 是 precision 与 recall 的调和平均，S1 p38/p44 以同一名称报告 NER 结果。合并的是指标定义；两篇的 F1 数值来自不同数据集与评测协议，不能相互比较。；来源 ['PMC10495977.xml', 'PMC10773720.xml']）
 - **不合并** "S1_corpus" ↔ "S2_data"：S1 的语料是自建中文康复医学语料（收集 10,000 篇，人工标注 2,500 篇），S2 的数据是爬取的英文旅游文章（92 篇、183,507 个词元）。两者只是都被称作 dataset/corpus，不是同一数据集，样本与统计量不能拼接。
 - **不合并** "S1_task" ↔ "S2_task"：同名前缀下是两个任务设定：S1 是中文康复医学 NER（六类实体，含长实体与嵌套实体），S2 是英文旅游目的地 NER（三类目的地）。二者只通过通用概念 named entity recognition 相连。
 - **不合并** "S1_bertspan" ↔ "S2_model"：两个模型实例虽然都基于 BERT，但解码方式、训练数据、语言都不同，两篇之间没有同一数据集上的对比实验，不能合并也不能判定谁更好。
@@ -299,18 +297,18 @@
 - 节点 `S1_softmax` BERT-softmax（method/instance，来源 S1）
 - 节点 `S1_span` Span（method/concept，来源 S1）
 - 节点 `S1_task` rehabilitation named entity recognition（task/instance，来源 S1）
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
-- 证据 [PMC10495977:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
-- 证据 [PMC10495977:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
-- 证据 [PMC10773720:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
-- 证据 [PMC10773720:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
-- 证据 [PMC10495977:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
-- 证据 [PMC10495977:p24]「The Span model uses double sequence tagging in the decoding process」
-- 证据 [PMC10495977:p42]「on a self-built rehabilitation corpus for the rehabilitation named entity recognition task」
-- 证据 [PMC10495977:p20]「To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and marks 2,500 of th…」
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p07]「Span can handle long medical entities and nested entities very well」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
+- 证据 [PMC10495977.xml:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
+- 证据 [PMC10495977.xml:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
+- 证据 [PMC10773720.xml:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
+- 证据 [PMC10773720.xml:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
+- 证据 [PMC10495977.xml:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
+- 证据 [PMC10495977.xml:p24]「The Span model uses double sequence tagging in the decoding process」
+- 证据 [PMC10495977.xml:p42]「on a self-built rehabilitation corpus for the rehabilitation named entity recognition task」
+- 证据 [PMC10495977.xml:p20]「To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and marks 2,500 of th…」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p07]「Span can handle long medical entities and nested entities very well」
 
 ### Q2 两篇论文之间共享了哪些方法、任务和指标概念？
 
@@ -320,18 +318,18 @@
 - 节点 `S1_crf` BiLSTM-CRF（method/concept，来源 S1、S2）
 - 节点 `S1_f1` F1（metric/concept，来源 S1、S2）
 - 节点 `S1_ner` named entity recognition（task/concept，来源 S1、S2）
-- 证据 [PMC10495977:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
-- 证据 [PMC10495977:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
-- 证据 [PMC10773720:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
-- 证据 [PMC10773720:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
-- 证据 [PMC10495977:p44]「On this basis, BiLSTM-CRF is advantageous for entity recognition compared to softmax」
-- 证据 [PMC10495977:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
-- 证据 [PMC10773720:p33]「experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022)」
-- 证据 [PMC10773720:p10]「The BiLSTM-CRF model is utilized in the biomedical arena to recognize drug names in biomedical publi…」
-- 证据 [PMC10495977:p03]「our model achieved the highest F1 value for the named entity recognition task in the rehabilitation …」
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10773720:p21]「The F1-score is the harmonic mean of precision and recall」
-- 证据 [PMC10773720:p21]「The F1-score is used to assess its performance」
+- 证据 [PMC10495977.xml:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
+- 证据 [PMC10495977.xml:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
+- 证据 [PMC10773720.xml:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
+- 证据 [PMC10773720.xml:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
+- 证据 [PMC10495977.xml:p44]「On this basis, BiLSTM-CRF is advantageous for entity recognition compared to softmax」
+- 证据 [PMC10495977.xml:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
+- 证据 [PMC10773720.xml:p33]「experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022)」
+- 证据 [PMC10773720.xml:p10]「The BiLSTM-CRF model is utilized in the biomedical arena to recognize drug names in biomedical publi…」
+- 证据 [PMC10495977.xml:p03]「our model achieved the highest F1 value for the named entity recognition task in the rehabilitation …」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10773720.xml:p21]「The F1-score is the harmonic mean of precision and recall」
+- 证据 [PMC10773720.xml:p21]「The F1-score is used to assess its performance」
 
 ### Q3 S1 的 BERT-Span 与 S2 的 BERT-based tourism named entity recognition model 在图谱中有没有直接比较关系？
 
@@ -361,18 +359,18 @@
 - 节点 `S2_model` BERT-based tourism named entity recognition model（method/instance，来源 S2）
 - 节点 `S2_rec` travel location recommendation system（method/instance，来源 S2）
 - 节点 `S2_task` tourism named entity recognition（task/instance，来源 S2）
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
-- 证据 [PMC10495977:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
-- 证据 [PMC10495977:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
-- 证据 [PMC10773720:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
-- 证据 [PMC10773720:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
-- 证据 [PMC10495977:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
-- 证据 [PMC10495977:p24]「The Span model uses double sequence tagging in the decoding process」
-- 证据 [PMC10495977:p42]「on a self-built rehabilitation corpus for the rehabilitation named entity recognition task」
-- 证据 [PMC10495977:p20]「To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and marks 2,500 of th…」
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p07]「Span can handle long medical entities and nested entities very well」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
+- 证据 [PMC10495977.xml:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
+- 证据 [PMC10495977.xml:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
+- 证据 [PMC10773720.xml:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
+- 证据 [PMC10773720.xml:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
+- 证据 [PMC10495977.xml:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
+- 证据 [PMC10495977.xml:p24]「The Span model uses double sequence tagging in the decoding process」
+- 证据 [PMC10495977.xml:p42]「on a self-built rehabilitation corpus for the rehabilitation named entity recognition task」
+- 证据 [PMC10495977.xml:p20]「To sum up, we collects 10,000 corpora in the field of rehabilitation medicine, and marks 2,500 of th…」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p07]「Span can handle long medical entities and nested entities very well」
 
 ### Q4 “BERT-Span 优于 BERT-softmax”这条关系的原文证据是什么？
 
@@ -381,11 +379,11 @@
 - 边 `S1_e_out_soft` BERT-Span →outperforms→ BERT-softmax（F1 value, self-built rehabilitation corpus, 5-fold cross-validation）
 - 节点 `S1_bertspan` BERT-Span（method/instance，来源 S1）
 - 节点 `S1_softmax` BERT-softmax（method/instance，来源 S1）
-- 证据 [PMC10495977:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
-- 证据 [PMC10495977:p24]「The Span model uses double sequence tagging in the decoding process」
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p52]「The experimental results demonstrate that the BERT-Span model is more suitable for named entity reco…」
-- 证据 [PMC10495977:p42]「a 5-fold cross-validation is employed」
+- 证据 [PMC10495977.xml:p02]「we construct the BERT-Span model to complete the Chinese rehabilitation medicine named entity recogn…」
+- 证据 [PMC10495977.xml:p24]「The Span model uses double sequence tagging in the decoding process」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p52]「The experimental results demonstrate that the BERT-Span model is more suitable for named entity reco…」
+- 证据 [PMC10495977.xml:p42]「a 5-fold cross-validation is employed」
 
 ### Q5 S1 的训练集扩充结果与 S2 的平均 F1 结果在图谱中通过什么路径相连？
 
@@ -396,15 +394,15 @@
 - 节点 `S1_f1` F1（metric/concept，来源 S1、S2）
 - 节点 `S1_res2` highest increase of 1.8%（result/instance，来源 S1）
 - 节点 `S2_res` average F1-score of 0.80（result/instance，来源 S2）
-- 证据 [PMC10495977:p03]「our model achieved the highest F1 value for the named entity recognition task in the rehabilitation …」
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10773720:p21]「The F1-score is the harmonic mean of precision and recall」
-- 证据 [PMC10773720:p21]「The F1-score is used to assess its performance」
-- 证据 [PMC10495977:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
-- 证据 [PMC10773720:p03]「The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination…」
-- 证据 [PMC10773720:p24]「These hyperparameters resulting the best model with average F1-score of 0.80」
-- 证据 [PMC10495977:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
-- 证据 [PMC10773720:p03]「The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination…」
+- 证据 [PMC10495977.xml:p03]「our model achieved the highest F1 value for the named entity recognition task in the rehabilitation …」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10773720.xml:p21]「The F1-score is the harmonic mean of precision and recall」
+- 证据 [PMC10773720.xml:p21]「The F1-score is used to assess its performance」
+- 证据 [PMC10495977.xml:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
+- 证据 [PMC10773720.xml:p03]「The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination…」
+- 证据 [PMC10773720.xml:p24]「These hyperparameters resulting the best model with average F1-score of 0.80」
+- 证据 [PMC10495977.xml:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
+- 证据 [PMC10773720.xml:p03]「The model achieved an average F1-score of 0.80 and has been implemented into a traveling destination…」
 
 ### Q6 图谱中与 CRF 相关的节点有哪些？
 
@@ -417,18 +415,18 @@
 - 节点 `S1_res2` highest increase of 1.8%（result/instance，来源 S1）
 - 节点 `S1_span` Span（method/concept，来源 S1）
 - 节点 `S2_cited` BiLSTM-CRF-based model (75.25% in F1-score)（result/instance，来源 S2）
-- 证据 [PMC10495977:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
-- 证据 [PMC10495977:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
-- 证据 [PMC10495977:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
-- 证据 [PMC10495977:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
-- 证据 [PMC10773720:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
-- 证据 [PMC10773720:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
-- 证据 [PMC10495977:p44]「On this basis, BiLSTM-CRF is advantageous for entity recognition compared to softmax」
-- 证据 [PMC10495977:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
-- 证据 [PMC10773720:p33]「experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022)」
-- 证据 [PMC10773720:p10]「The BiLSTM-CRF model is utilized in the biomedical arena to recognize drug names in biomedical publi…」
-- 证据 [PMC10495977:p03]「Compared to existing baseline models, our model achieved the highest F1 value for the named entity r…」
-- 证据 [PMC10495977:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
+- 证据 [PMC10495977.xml:p44]「BERT-BiLSTM-CRF outperforms BERT-softmax in terms of recall (R) and F1-score metrics」
+- 证据 [PMC10495977.xml:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
+- 证据 [PMC10495977.xml:p13]「BERT make outstanding achievements in the field of named entity recognition (Devlin et al., 2018)」
+- 证据 [PMC10495977.xml:p43]「BERT-softmax, bidirectional encoder representation from transformers-softmax」
+- 证据 [PMC10773720.xml:p18]「we used a model that had been pre-trained utilizing BERT to perform the NER task」
+- 证据 [PMC10773720.xml:p18]「It was introduced in Devlin et al. (2018) as a technique for pre-training deep bidirectional represe…」
+- 证据 [PMC10495977.xml:p44]「On this basis, BiLSTM-CRF is advantageous for entity recognition compared to softmax」
+- 证据 [PMC10495977.xml:p37]「BERT-softmax and BERT-BiLSTM-CRF are the most widely used baseline models in the field of named enti…」
+- 证据 [PMC10773720.xml:p33]「experiments in developing NER model using BiLSTM-CRF (Zahra, Hidayatullah & Rani, 2022)」
+- 证据 [PMC10773720.xml:p10]「The BiLSTM-CRF model is utilized in the biomedical arena to recognize drug names in biomedical publi…」
+- 证据 [PMC10495977.xml:p03]「Compared to existing baseline models, our model achieved the highest F1 value for the named entity r…」
+- 证据 [PMC10495977.xml:p46]「In terms of F1 metrics, BERT-softmax increases by 1.7%, BERT-BiLSTM-CRF increases by 1.37%, and BERT…」
 
 ### Q7 图谱中有哪些材料类（material）实体？
 

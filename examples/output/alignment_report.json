@@ -8,8 +8,8 @@
       "basis_type": "same_definition",
       "reason": "两篇对同一任务的界定一致：S1 p06“automatically extracting predefined entities”，S2 p08“assigns labels (classes) or semantic categories to words or phrases”。合并的是任务概念，不表示两篇的任务设定（语言、领域、实体类别）相同。",
       "sources_joined": [
-        "PMC10495977",
-        "PMC10773720"
+        "PMC10495977.xml",
+        "PMC10773720.xml"
       ]
     },
     {
@@ -20,8 +20,8 @@
       "basis_type": "same_identifier",
       "reason": "两篇都把 BERT 归于同一出处：S1 p13 与 S2 p18 均写“Devlin et al. (2018)”，S2 p09 与 S1 p43 对缩写的展开一致。合并的仅是方法概念，不涉及任一篇训练出的模型实例。",
       "sources_joined": [
-        "PMC10495977",
-        "PMC10773720"
+        "PMC10495977.xml",
+        "PMC10773720.xml"
       ]
     },
     {
@@ -32,8 +32,8 @@
       "basis_type": "same_definition",
       "reason": "两篇指的是同一种序列标注架构（BiLSTM 编码 + CRF 解码）：S1 p44 以此作基线，S2 p33 指作者先前用该架构训练的模型。只合并架构概念；S1 训练的 BERT-BiLSTM-CRF 与 S2 先前工作的模型是两个实例，不合并。",
       "sources_joined": [
-        "PMC10495977",
-        "PMC10773720"
+        "PMC10495977.xml",
+        "PMC10773720.xml"
       ]
     },
     {
@@ -44,8 +44,8 @@
       "basis_type": "same_definition",
       "reason": "指标定义相同：S2 p21 写明 F1-score 是 precision 与 recall 的调和平均，S1 p38/p44 以同一名称报告 NER 结果。合并的是指标定义；两篇的 F1 数值来自不同数据集与评测协议，不能相互比较。",
       "sources_joined": [
-        "PMC10495977",
-        "PMC10773720"
+        "PMC10495977.xml",
+        "PMC10773720.xml"
       ]
     }
   ],
@@ -144,16 +144,16 @@
     {
       "term": "BERT",
       "per_source": {
-        "PMC10495977": 7,
-        "PMC10773720": 10
+        "PMC10495977.xml": 7,
+        "PMC10773720.xml": 10
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p02"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p02"
         ]
       }
@@ -161,16 +161,16 @@
     {
       "term": "NER",
       "per_source": {
-        "PMC10495977": 6,
-        "PMC10773720": 19
+        "PMC10495977.xml": 6,
+        "PMC10773720.xml": 19
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p06"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p02"
         ]
       }
@@ -178,16 +178,16 @@
     {
       "term": "CRF",
       "per_source": {
-        "PMC10495977": 5,
-        "PMC10773720": 3
+        "PMC10495977.xml": 5,
+        "PMC10773720.xml": 3
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p06"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }
@@ -195,16 +195,16 @@
     {
       "term": "BiLSTM-CRF",
       "per_source": {
-        "PMC10495977": 4,
-        "PMC10773720": 2
+        "PMC10495977.xml": 4,
+        "PMC10773720.xml": 2
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p11"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p10"
         ]
       }
@@ -212,16 +212,16 @@
     {
       "term": "BiLSTM",
       "per_source": {
-        "PMC10495977": 3,
-        "PMC10773720": 2
+        "PMC10495977.xml": 3,
+        "PMC10773720.xml": 2
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p11"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }
@@ -229,16 +229,16 @@
     {
       "term": "F1-score",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 8
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 8
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p44"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p03"
         ]
       }
@@ -246,16 +246,16 @@
     {
       "term": "BERT-BiLSTM-CRF",
       "per_source": {
-        "PMC10495977": 7,
-        "PMC10773720": 1
+        "PMC10495977.xml": 7,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p13"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p10"
         ]
       }
@@ -263,16 +263,16 @@
     {
       "term": "RNN",
       "per_source": {
-        "PMC10495977": 2,
-        "PMC10773720": 1
+        "PMC10495977.xml": 2,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p11"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }
@@ -280,16 +280,16 @@
     {
       "term": "SVM",
       "per_source": {
-        "PMC10495977": 2,
-        "PMC10773720": 1
+        "PMC10495977.xml": 2,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p06"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }
@@ -297,16 +297,16 @@
     {
       "term": "Transformers BERT",
       "per_source": {
-        "PMC10495977": 2,
-        "PMC10773720": 1
+        "PMC10495977.xml": 2,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p02"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p02"
         ]
       }
@@ -314,16 +314,16 @@
     {
       "term": "BiLSTM and CRF",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 1
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p13"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p10"
         ]
       }
@@ -331,16 +331,16 @@
     {
       "term": "Considering",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 1
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p15"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p37"
         ]
       }
@@ -348,16 +348,16 @@
     {
       "term": "Devlin",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 1
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p13"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p18"
         ]
       }
@@ -365,16 +365,16 @@
     {
       "term": "LSTM",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 1
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p12"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }
@@ -382,16 +382,16 @@
     {
       "term": "Markov",
       "per_source": {
-        "PMC10495977": 1,
-        "PMC10773720": 1
+        "PMC10495977.xml": 1,
+        "PMC10773720.xml": 1
       },
       "example": {
-        "PMC10495977": [
-          "PMC10495977",
+        "PMC10495977.xml": [
+          "PMC10495977.xml",
           "p06"
         ],
-        "PMC10773720": [
-          "PMC10773720",
+        "PMC10773720.xml": [
+          "PMC10773720.xml",
           "p09"
         ]
       }

@@ -20,6 +20,8 @@
 
 这些键可以分散在多份草稿里（例如 `graph_part_S0_boundaries.json` 只放 `not_merged` / `not_reported` / `conflicts` / `uncertainties`），
 脚本会把同名列表拼接。节点 id 建议 `S1_…` / `S2_…` 前缀，避免跨草稿撞号。
+另可放一个 `task_requirements` 对象（多份草稿都有时合并）：`{"node_types": [...题面点名的实体类型], "relations": [...题面点名的关系类型], "min_queries": 3, "cross_source_query": true}`。
+脚本据此统计覆盖度写进 `result.json` 的 `coverage`：没覆盖的类型若已在 `not_reported` 里说明则记 `not_in_material`，否则给出 `W_COVERAGE` 警告。
 
 ### 1.1 节点
 
@@ -171,4 +173,5 @@ error 会让退出码变 2、`status` 变 `partial`，对应的节点/边不会�
 | `W_EDGE_INDIRECT` | 两端没有在同一条引文里出现 | 补一句两端同现的原文；原文确实只用代词/简称提到一端时写 `indirect_reason` |
 | `W_NO_CONDITION` / `W_NUMBERS` / `W_ANSWER_NUMBERS` | 缺条件，或条件、答案里的数值在证据里找不到 | 补 `conditions`；把含该数值的原文加进证据 |
 | `W_HEDGED` | 证据带推测措辞 | 原文只是推测就标 `modality: hedged` |
+| `W_COVERAGE` | 题面点名的实体类型 / 关系类型 / 查询数量 / 跨篇查询没有覆盖 | 论文里确有就补节点/边或查询；确无就在 `not_reported` 里写明“论文未涉及 <类型>”，脚本会改记为 `not_in_material` |
 | `W_ATTRIBUTION` / `W_MODALITY` / `W_MERGE_BASIS_TYPE` / `W_FEW_QUERIES` | 建议性提示 | 按提示补字段 |

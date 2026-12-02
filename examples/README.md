@@ -19,7 +19,7 @@
 | `start_brief.json` | `start.py` 的输出（示例）：案例结构、契约字段、两篇来源的元数据、索引异常、跨篇同名候选、段落大纲 |
 | `drafts/graph_part_S1.json` | 第一篇的节点与边草稿（示例输入） |
 | `drafts/graph_part_S2.json` | 第二篇的节点与边草稿，含 4 处 `merge_into` 跨篇合并（示例输入） |
-| `drafts/graph_part_S0_boundaries.json` | 8 条不合并、4 条未报告、3 条不确定性（示例输入） |
+| `drafts/graph_part_S0_boundaries.json` | 8 条不合并、5 条未报告、3 条不确定性、`task_requirements`（题面点名项，示例输入） |
 | `drafts/queries.json` | 8 个查询：7 个有结果、1 个 `no_result`（示例输入） |
 | `output/build_summary.json` | `check_and_build.py` 的 stdout 摘要（示例输出）：success、0 error、0 warning、38 节点 / 61 边 |
 | `output/graph.md` | 人可读图谱（示例输出），末尾有 Mermaid 关系图 |

@@ -95,6 +95,13 @@ def main():
            "nodes" not in res and res["graph"]["nodes"] and all(isinstance(x, str) for q in res["queries"] for x in q["nodes"])
            and os.path.getsize(os.path.join(out, "result.json")) < 200 * 1024,
            (os.path.getsize(os.path.join(out, "result.json")), "nodes" in res))
+    cov = res.get("coverage") or {}
+    cov_items = cov.get("required_node_types", []) + cov.get("required_relations", [])
+    expect("positive example: coverage of task requirements reported, nothing missing",
+           cov_items and all(x["status"] != "missing" for x in cov_items)
+           and any(x["item"] == "material" and x["status"] == "not_in_material" for x in cov_items)
+           and cov.get("min_queries_status") == "covered" and cov.get("cross_source_query_status") == "covered"
+           and not [i for i in d.get("issues") or [] if i["code"] == "W_COVERAGE"], cov)
     for fn in ("result.json", "graph.json", "graph.md", "graph.dot", "nodes.csv", "edges.csv", "queries.json",
                "alignment_report.json", "validation_report.json"):
         expect("output file written: " + fn, os.path.exists(os.path.join(out, fn)))
